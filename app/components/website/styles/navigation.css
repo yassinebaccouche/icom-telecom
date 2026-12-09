@@ -1,0 +1,75 @@
+/* Navigation styles are colocated with the navigation component. */
+
+/* Navigation */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+  padding: 18px 4.2%;
+  gap: 24px;
+  background: rgba(7, 11, 18, 0.96);
+  border-block: 1px solid #243043;
+  backdrop-filter: blur(20px);
+}
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+.site-brand sup {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 8px;
+}
+.site-brand-mark {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid #4b87aa;
+  color: #86d6ff;
+  font-size: 18px;
+  transform: skewY(-12deg);
+}
+.site-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 34px);
+  color: #9caabc;
+  font-size: 11px;
+}
+.site-links a,
+.site-nav-cta,
+.site-brand {
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.site-links a:hover { color: #91dbff; }
+.site-nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #67869e;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .site-links { display: none; }
+  .site-nav-cta { margin-left: auto; }
+}
+@media (max-width: 560px) {
+  .site-nav { min-height: 64px; padding-inline: 20px; }
+  .site-brand { font-size: 17px; }
+  .site-nav-cta { font-size: 0; gap: 0; border: 0; }
+  .site-nav-cta svg { width: 20px; }
+}

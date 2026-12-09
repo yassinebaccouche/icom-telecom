@@ -24,3 +24,134 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.cookie-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: end center;
+  padding: 24px;
+  background: rgba(1, 4, 11, 0.72);
+  backdrop-filter: blur(18px);
+}
+
+.cookie-panel {
+  width: min(680px, 100%);
+  max-height: calc(100svh - 48px);
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid #31516a;
+  background: #080d15;
+  color: #edf3f8;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.cookie-kicker {
+  color: #79bfe8;
+  font: 700 10px "Courier New", monospace;
+  letter-spacing: 1.8px;
+}
+
+.cookie-panel h2 {
+  margin: 13px 0 12px;
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.cookie-panel p {
+  max-width: 58ch;
+  color: #aab9c7;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.cookie-details {
+  display: grid;
+  gap: 7px;
+  margin: 18px 0;
+  color: #8fa3b5;
+  font-size: 12px;
+}
+
+.cookie-details b { color: #dceaf4; }
+
+.cookie-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cookie-actions button {
+  min-height: 48px;
+  padding: 13px 18px;
+  border: 1px solid #365773;
+  font-weight: 650;
+}
+
+.cookie-essential {
+  color: #d3e0e9;
+  background: transparent;
+}
+
+.cookie-accept {
+  color: #07101a;
+  background: #91d7ff;
+  border-color: #91d7ff !important;
+}
+
+.cookie-panel small {
+  display: block;
+  margin-top: 14px;
+  color: #71879a;
+  line-height: 1.5;
+}
+
+.cookie-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cookie-language {
+  display: flex;
+  border: 1px solid #31516a;
+}
+
+.cookie-language button {
+  min-width: 42px;
+  min-height: 36px;
+  color: #91a5b6;
+  background: transparent;
+  font: 700 10px "Courier New", monospace;
+}
+
+.cookie-language button + button {
+  border-left: 1px solid #31516a;
+}
+
+.cookie-language button.active {
+  color: #07101a;
+  background: #91d7ff;
+}
+
+@media (max-width: 600px) {
+  .cookie-gate {
+    align-items: end;
+    padding: 12px;
+  }
+
+  .cookie-panel {
+    max-height: calc(100svh - 24px);
+    padding: 22px;
+  }
+
+  .cookie-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cookie-actions button {
+    width: 100%;
+  }
+}

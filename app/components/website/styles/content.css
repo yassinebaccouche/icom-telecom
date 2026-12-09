@@ -1,0 +1,81 @@
+/* Shared website typography and intro */
+.telecom-site {
+  position: relative;
+  z-index: 6;
+  overflow: clip;
+  background: #070b12;
+  color: #edf2f8;
+  transition: background-color 900ms cubic-bezier(.22, 1, .36, 1), color 900ms ease;
+}
+.telecom-site svg { width: 20px; height: 20px; flex-shrink: 0; }
+.telecom-site h2 {
+  font-size: clamp(38px, 4.6vw, 74px);
+  line-height: 1.08;
+  font-weight: 450;
+  letter-spacing: -0.055em;
+}
+.telecom-site h2 span { color: #8197b0; }
+.site-container { width: min(86%, 1320px); margin-inline: auto; }
+.telecom-site section[id] { scroll-margin-top: 85px; }
+.section-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #80a3c5;
+  font: 8px var(--mono);
+  letter-spacing: 1.6px;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  margin-top: 26px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #3a556f;
+  color: #c4deef;
+  font-size: 11px;
+}
+.text-link svg { width: 16px; transition: transform 180ms ease; }
+.text-link:hover svg { transform: translateX(4px); }
+
+.site-intro { padding-block: 92px 45px; }
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 12%;
+  margin: 65px 0 75px;
+}
+.intro-grid > div { padding-top: 8px; }
+.intro-grid p { font-size: 20px; line-height: 1.55; letter-spacing: -0.3px; }
+.intro-grid .muted-copy {
+  max-width: 390px;
+  margin-top: 24px;
+  color: #7c8a9d;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+.principles-strip {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 27px;
+  border-block: 1px solid #273142;
+}
+.principles-strip span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6d7f96;
+  font: 8px var(--mono);
+  letter-spacing: 1.1px;
+}
+.principles-strip i { width: 3px; height: 3px; background: #7dcaee; }
+
+@media (max-width: 700px) {
+  .site-container { width: calc(100% - 40px); }
+  .site-intro { padding-block: 58px 38px; }
+  .intro-grid { grid-template-columns: 1fr; gap: 32px; margin: 42px 0 48px; }
+  .intro-grid p { font-size: 17px; }
+  .principles-strip { flex-direction: column; gap: 18px; }
+}
