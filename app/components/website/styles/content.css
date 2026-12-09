@@ -79,3 +79,35 @@
   .intro-grid p { font-size: 17px; }
   .principles-strip { flex-direction: column; gap: 18px; }
 }
+
+/* Scroll reveal and interactive motion */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 850ms cubic-bezier(.22, 1, .36, 1),
+    transform 850ms cubic-bezier(.22, 1, .36, 1);
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-44px);
+}
+[data-reveal="left"].is-revealed,
+[data-reveal="right"].is-revealed {
+  transform: translateX(0);
+}
+[data-reveal="right"] {
+  transform: translateX(44px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

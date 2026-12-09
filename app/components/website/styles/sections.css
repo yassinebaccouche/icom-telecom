@@ -18,27 +18,127 @@
   border: 1px solid #24334a;
   background: linear-gradient(145deg, #101a29, #09101c);
   color: #edf2f8;
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  overflow: hidden;
+  perspective: 900px;
+  transform: translateY(38px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+  transition:
+    opacity 800ms cubic-bezier(.22, 1, .36, 1),
+    transform 320ms cubic-bezier(.22, 1, .36, 1),
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background 250ms ease;
+  will-change: transform;
 }
-.service-card-top { display: flex; justify-content: space-between; align-items: center; color: #99b8d5; font: 7px var(--mono); }
-.service-art { height: 205px; display: grid; place-items: center; position: relative; }
-.service-art > svg { position: relative; z-index: 2; width: 65px; height: 65px; stroke: #a9ddff; }
-.art-ring { position: absolute; width: 125px; height: 125px; border: 1px solid #368bc240; border-radius: 50%; }
-.ring-2 { width: 172px; height: 172px; border-style: dashed; }
-.ring-3 { width: 215px; height: 215px; opacity: .3; }
-.service-home .art-ring { border-radius: 18%; transform: rotate(45deg); }
-.service-business .art-ring { border-radius: 0; transform: rotateX(55deg) rotateZ(-30deg); }
-.service-card h3 { font-size: clamp(17px, 1.7vw, 25px); letter-spacing: -.7px; }
-.service-card > p { margin-top: 10px; color: #75859a; font-size: 11px; }
-.service-explore { display:flex; justify-content:space-between; align-items:center; margin-top:32px; padding-top:18px; border-top:1px solid #26364b; color:#b0d7f1; font-size:10px; }
-.service-detail { margin-top: 18px; border: 1px solid #27374b; background: linear-gradient(135deg, rgba(13,26,43,.88), rgba(7,13,24,.72)); }
-.service-tabs { display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid #27374b; }
-.service-tabs button { min-height:64px; display:flex; justify-content:space-between; align-items:center; padding:0 24px; color:#8fa1b5; border-right:1px solid #27374b; }
-.service-tabs button[aria-selected="true"] { color:#dcecf7; background:#152438; }
-.service-panel { display:grid; grid-template-columns:1fr 1fr; gap:12%; padding:42px 28px 38px; }
-.service-panel h3 { margin-top:18px; white-space:pre-line; }
-.service-panel p, .service-panel li { color:#96a5b6; font-size:13px; line-height:1.75; }
-.service-panel ul { display:grid; gap:10px; margin:20px 0; }
-.solid-link { display:inline-flex; align-items:center; gap:22px; min-height:46px; padding:0 18px; border:1px solid #6d91a9; color:#d9edf8; }
+.service-card.is-revealed {
+  opacity: 1;
+  transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+}
+.service-card:not(.is-revealed) {
+  opacity: 0;
+}
+.service-cards .service-card:nth-child(1).is-revealed { transition-delay: 80ms; }
+.service-cards .service-card:nth-child(2).is-revealed { transition-delay: 180ms; }
+.service-cards .service-card:nth-child(3).is-revealed { transition-delay: 280ms; }
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mouse-x) var(--mouse-y), rgba(151, 220, 255, .16), transparent 68%);
+  transition: opacity 180ms ease;
+}
+.service-card:hover {
+  border-color: #64aee0;
+  box-shadow: 0 28px 70px rgba(41, 132, 194, .14);
+  transform: translateY(-8px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+}
+.service-card:hover::after { opacity: 1; }
+.service-card:hover .art-ring { animation: orbit-breathe 2.8s ease-in-out infinite; }
+.service-card:hover .service-art > svg { transform: scale(1.08); transition: transform 450ms cubic-bezier(.22, 1, .36, 1); }
+
+.service-detail {
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+.service-panel {
+  animation: panel-in 520ms cubic-bezier(.22, 1, .36, 1);
+}
+.finder-options button {
+  transition:
+    transform 260ms cubic-bezier(.22, 1, .36, 1),
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+.finder-options button:hover {
+  transform: translateY(-5px);
+  border-color: #72a7c7;
+  box-shadow: 0 16px 38px rgba(48, 121, 163, .12);
+}
+.finder-options button.is-picked {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(61, 120, 153, .2);
+}
+.finder-result {
+  animation: finder-in 480ms cubic-bezier(.22, 1, .36, 1);
+}
+.finder-placeholder { transition: border-color 250ms ease, color 250ms ease; }
+.finder-placeholder:hover { border-color: #5b91b3; color: #cfe8f5; }
+
+.network-globe {
+  transition: transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+.network-section.is-visible .network-globe { transform: scale(1); }
+.network-pillars > div { transition: transform 300ms ease, background 300ms ease; }
+.network-pillars > div:hover { transform: translateY(-5px); }
+
+.business-feature,
+.faq-list details {
+  transition: transform 250ms ease, border-color 250ms ease, background 250ms ease;
+}
+.business-feature:hover,
+.faq-list details:hover { transform: translateX(6px); }
+
+@keyframes orbit-breathe {
+  50% { transform: scale(1.08) rotate(8deg); }
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes finder-in {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card.is-revealed,
+  .service-card:hover,
+  .finder-options button,
+  .finder-options button:hover,
+  .finder-result,
+  .service-panel,
+  .business-feature,
+  .faq-list details {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .service-card:hover,
+  .service-card.is-revealed { transform: none; }
+  .finder-options button:hover,
+  .finder-options button.is-picked,
+  .business-feature:hover,
+  .faq-list details:hover { transform: none; }
+}
 
 .network-section { position: relative; padding-block: 100px 70px; }
 .network-layout { display:grid; grid-template-columns:minmax(0,.95fr) minmax(420px,1.05fr); align-items:center; gap:7%; }
