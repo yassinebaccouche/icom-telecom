@@ -845,11 +845,45 @@
   .service-panel h3 { font-size: 38px; }
 }
 
+.finder-options button,
 .telecom-site.is-light .finder-options button {
+  position: relative;
   color: #111820;
 }
+.finder-options button > span:not(.pick-radio),
+.telecom-site.is-light .finder-options button > span:not(.pick-radio) {
+  display: block;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 1;
+  visibility: visible;
+  color: inherit;
+}
+.finder-options button > svg,
+.telecom-site.is-light .finder-options button > svg {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  overflow: visible;
+}
+.finder-options button.is-picked,
+.finder-options button.is-picked > span:not(.pick-radio),
+.finder-options button.is-picked > svg,
 .telecom-site.is-light .finder-options button.is-picked,
-.telecom-site.is-light .finder-options button.is-picked span,
-.telecom-site.is-light .finder-options button.is-picked svg {
+.telecom-site.is-light .finder-options button.is-picked > span:not(.pick-radio),
+.telecom-site.is-light .finder-options button.is-picked > svg {
+  color: #ffffff !important;
+}
+.finder-options button.is-picked,
+.telecom-site.is-light .finder-options button.is-picked {
+  background: #3d7899 !important;
+  border-color: #72a7c7 !important;
+}
+.telecom-site:not(.is-light) .finder-options button,
+.telecom-site:not(.is-light) .finder-options button > span:not(.pick-radio),
+.telecom-site:not(.is-light) .finder-options button > svg {
   color: #ffffff;
 }
