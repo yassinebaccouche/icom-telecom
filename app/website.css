@@ -887,3 +887,9 @@
 .telecom-site:not(.is-light) .finder-options button > svg {
   color: #ffffff;
 }
+/* Finder labels remain white on all three cards. */
+.telecom-site.is-light .finder-options button,
+.telecom-site.is-light .finder-options button > span:not(.pick-radio),
+.telecom-site.is-light .finder-options button > svg {
+  color: #ffffff !important;
+}
