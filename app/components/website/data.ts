@@ -24,8 +24,8 @@ export const services: Record<Service, {
   Business: {
     tag: "VOTRE AMBITION. CONNECTÉE.",
     title: "Conçue pour la façon\ndont vous travaillez.",
-    text: "Reliez vos équipes, vos lieux et vos projets. Une connectivité flexible qui évolue avec votre entreprise.",
-    features: ["Options de connectivité dédiée", "Équipes et sites interconnectés", "Solutions évolutives"],
+    text: "Reliez vos équipes, vos lieux et vos projets. Nous fournissons également des équipes commerciales dédiées à la prospection, aux appels à froid et au développement de vos ventes.",
+    features: ["Options de connectivité dédiée", "Équipes et sites interconnectés", "Prospection téléphonique et cold calls"],
     detail: "La connectivité professionnelle accompagne les équipes, les bureaux et les sites multiples. Accès dédié, réseau administré et continuité peuvent être adaptés à vos besoins.",
   },
 };

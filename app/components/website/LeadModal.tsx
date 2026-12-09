@@ -56,7 +56,7 @@ export default function LeadModal({ mode, onClose }: Props) {
               <label>Votre besoin
                 <select name="need" defaultValue="">
                   <option value="" disabled>Sélectionnez une option</option>
-                  {mode === "quote" ? <><option>Connexion mobile</option><option>Fibre pour domicile</option><option>Solution entreprise</option><option>Réseau multisite</option></> : <><option>Devenir revendeur</option><option>Partenariat technologique</option><option>Collaboration commerciale</option><option>Autre partenariat</option></>}
+                  {mode === "quote" ? <><option>Connexion mobile</option><option>Fibre pour domicile</option><option>Solution entreprise</option><option>Réseau multisite</option><option>Prospection & cold calls</option><option>Fourniture d’une sales team</option></> : <><option>Devenir revendeur</option><option>Partenariat technologique</option><option>Collaboration commerciale</option><option>Autre partenariat</option></>}
                 </select>
               </label>
               <label className="lead-message">Votre message<textarea name="message" rows={4} placeholder="Quelques détails sur votre projet" /></label>
