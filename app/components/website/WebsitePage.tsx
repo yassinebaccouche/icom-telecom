@@ -9,6 +9,7 @@ import Network from "./Network";
 import Business from "./Business";
 import FinderSupport from "./FinderSupport";
 import Footer from "./Footer";
+import ChatWidget from "./ChatWidget";
 import "./styles/navigation.css";
 import "./styles/content.css";
 import "./styles/sections.css";
@@ -58,6 +59,7 @@ export default function WebsitePage({ onReplay }: { onReplay: () => void }) {
   return (
     <div className={`telecom-site${businessLight ? " is-light" : ""}`} id="connectivity" style={{ "--light-radius": `${businessReveal * 150}%` } as CSSProperties}>
       <Nav /><Intro /><Services selected={selected} setSelected={setSelected} choose={choose} /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={() => choose("Business")} /><FinderSupport audience={audience} setAudience={setAudience} setSelected={setSelected} /><Footer onReplay={onReplay} />
+      <ChatWidget />
     </div>
   );
 }
