@@ -893,3 +893,111 @@
 .telecom-site.is-light .finder-options button > svg {
   color: #ffffff !important;
 }
+
+/* Final finder-card UI: consistent layout and readable contrast. */
+.telecom-site .finder-options button,
+.telecom-site.is-light .finder-options button {
+  min-height: 112px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #27374b;
+  border-radius: 3px;
+  background: #101925;
+  color: #ffffff;
+  text-align: left;
+}
+.telecom-site .finder-options button > span:not(.pick-radio),
+.telecom-site.is-light .finder-options button > span:not(.pick-radio) {
+  display: block;
+  min-width: 0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.35;
+  white-space: normal;
+  visibility: visible;
+  opacity: 1;
+}
+.telecom-site .finder-options button > svg,
+.telecom-site.is-light .finder-options button > svg {
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  stroke: currentColor;
+  stroke-width: 1.35;
+}
+.telecom-site .finder-options button.is-picked,
+.telecom-site.is-light .finder-options button.is-picked {
+  border-color: #72b8dc;
+  background: #3d7899;
+  color: #ffffff;
+}
+.telecom-site .finder-options button.is-picked > span:not(.pick-radio),
+.telecom-site.is-light .finder-options button.is-picked > span:not(.pick-radio),
+.telecom-site .finder-options button.is-picked > svg,
+.telecom-site.is-light .finder-options button.is-picked > svg {
+  color: #ffffff;
+}
+.telecom-site .finder-result,
+.telecom-site.is-light .finder-result {
+  background: #101925;
+  border-color: #27374b;
+  color: #ffffff;
+}
+.telecom-site .finder-result h3,
+.telecom-site.is-light .finder-result h3,
+.telecom-site .finder-result .section-kicker,
+.telecom-site.is-light .finder-result .section-kicker {
+  color: #ffffff;
+}
+.telecom-site .finder-result p,
+.telecom-site.is-light .finder-result p {
+  color: #d0dae3;
+}
+.telecom-site .finder-placeholder,
+.telecom-site.is-light .finder-placeholder {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #101925;
+  border: 1px dashed #304557;
+  color: #ffffff;
+  font: 8px var(--mono);
+  letter-spacing: 0.8px;
+  text-align: center;
+}
+.telecom-site.is-light .availability-note {
+  color: #52616d;
+}
+@media (max-width: 700px) {
+  .telecom-site .finder-options,
+  .telecom-site.is-light .finder-options {
+    gap: 12px;
+  }
+  .telecom-site .finder-options button,
+  .telecom-site.is-light .finder-options button {
+    min-height: 96px;
+    grid-template-columns: 38px minmax(0, 1fr) 16px;
+    gap: 12px;
+    padding: 16px;
+  }
+  .telecom-site .finder-options button > svg,
+  .telecom-site.is-light .finder-options button > svg {
+    width: 38px;
+    height: 38px;
+  }
+  .telecom-site .finder-options button > span:not(.pick-radio),
+  .telecom-site.is-light .finder-options button > span:not(.pick-radio) {
+    font-size: 13px;
+  }
+  .telecom-site .finder-placeholder,
+  .telecom-site.is-light .finder-placeholder {
+    min-height: 125px;
+    padding: 20px;
+  }
+}
