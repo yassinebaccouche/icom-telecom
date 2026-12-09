@@ -254,6 +254,35 @@
   background: #01040bbd;
   backdrop-filter: blur(16px);
 }
+/* Keep the cinematic hero text uniformly white on every screen size. */
+.story-copy h1,
+.story-copy h1 > span,
+.story-copy > p,
+.story-eyebrow,
+.story-eyebrow > span,
+.story-cta,
+.story-topline > span,
+.story-topline > button,
+.story-caption > span,
+.story-caption > p,
+.story-scroll,
+.story-step-title,
+.story-footer .sound-button {
+  color: #ffffff;
+}
+
+.story-step-track {
+  background: #ffffff55;
+}
+
+.story-step-track > i {
+  background: #ffffff;
+}
+
+.is-complete .story-step-title,
+.is-current .story-step-title {
+  color: #ffffff;
+}
 @media (max-width: 1000px) {
   .story-copy h1 {
     font-size: 7.2vw;
@@ -301,20 +330,10 @@
 }
 @media (max-width: 700px) {
   .story-topline {
-    left: 7%;
-    right: 7%;
-    top: 108px;
+    display: none;
   }
-  .story-topline > span {
-    font-size: 5px;
-    letter-spacing: 1px;
-  }
-  .story-topline > button {
-    font-size: 8px;
-    gap: 6px;
-  }
-  .story-topline svg {
-    width: 10px;
+  .story-stage .header {
+    height: 78px;
   }
   .story-photo-person {
     object-position: 66% center;
@@ -324,39 +343,42 @@
   }
   .story-shade {
     background:
-      linear-gradient(0deg, #030912 0%, #030912bb 30%, #03091240 65%, #03091240),
-      linear-gradient(90deg, #03091255, transparent);
+      linear-gradient(0deg, #030912 0%, #030912c7 28%, #03091255 58%, #03091233),
+      linear-gradient(90deg, #03091255 0%, transparent 75%);
   }
   .story-copy {
     top: auto;
-    bottom: 24%;
+    bottom: 19%;
     left: 7%;
     right: 6%;
   }
   .story-copy h1 {
+    max-width: 11ch;
     font-size: clamp(38px, 9.4vw, 63px);
     line-height: 1.06;
   }
   .story-eyebrow {
+    max-width: 38ch;
     font-size: 5px;
     letter-spacing: 1px;
-    margin-bottom: 23px;
+    margin-bottom: 20px;
     gap: 9px;
   }
   .story-eyebrow > i {
     width: 16px;
   }
   .story-copy > p {
+    max-width: 38ch;
     font-size: 11px;
     line-height: 1.8;
-    margin-top: 22px;
+    margin-top: 20px;
   }
   .story-copy > p br {
     display: none;
   }
   .story-cta {
     font-size: 10px;
-    margin-top: 24px;
+    margin-top: 20px;
     gap: 18px;
   }
   .story-cta > span {
@@ -364,24 +386,14 @@
     height: 30px;
   }
   .story-caption {
-    right: auto;
-    left: 7%;
-    bottom: 16%;
-    text-align: left;
-  }
-  .story-caption > span {
     display: none;
   }
-  .story-caption > p {
-    font-size: 8px;
-    color: #849eaf;
-  }
   .story-footer {
-    height: 90px;
+    height: 76px;
     left: 7%;
     right: 7%;
     align-items: flex-end;
-    padding-bottom: 21px;
+    padding-bottom: 16px;
   }
   .story-scroll {
     font-size: 5px;
@@ -395,7 +407,7 @@
   .story-timeline {
     position: absolute;
     width: 100%;
-    top: 10px;
+    top: 4px;
     max-width: none;
     gap: 8px;
   }
@@ -412,41 +424,26 @@
     position: static;
     font-size: 5px;
   }
-  .story-chapter-1 .story-copy h1,
-  .story-chapter-4 .story-copy h1 {
-    font-size: 8.8vw;
-  }
 }
 @media (max-width: 430px) {
   .story-stage .header {
-    height: 78px;
-  }
-  .story-topline {
-    top: 94px;
-  }
-  .story-topline > button {
-    max-width: 118px;
-    justify-content: flex-end;
-    text-align: right;
+    height: 72px;
   }
   .story-copy {
-    bottom: 21%;
+    bottom: 17.5%;
   }
   .story-copy h1 {
+    max-width: 10.5ch;
     font-size: clamp(34px, 10.2vw, 44px);
   }
+  .story-eyebrow {
+    margin-bottom: 18px;
+  }
   .story-copy > p {
-    max-width: 34ch;
+    max-width: 32ch;
   }
-  .story-caption {
-    bottom: 14.5%;
-  }
-  .story-footer {
-    height: 82px;
-    padding-bottom: 16px;
-  }
-  .story-timeline {
-    top: 4px;
+  .story-cta {
+    margin-top: 18px;
   }
   .story-scroll {
     max-width: 112px;
@@ -454,19 +451,16 @@
 }
 @media (max-width: 360px) {
   .story-copy {
-    bottom: 20%;
+    bottom: 16%;
   }
   .story-copy h1 {
-    font-size: 32px;
-  }
-  .story-copy > p {
-    font-size: 10px;
+    font-size: 30px;
   }
   .story-eyebrow {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
-  .story-caption {
-    display: none;
+  .story-copy > p {
+    font-size: 9.5px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -475,4 +469,14 @@
     transition: none;
     transform: none !important;
   }
+}
+
+.story-stage .wordmark,
+.story-stage .wordmark-dot,
+.story-stage .header nav button,
+.story-stage .header nav button:hover,
+.story-stage .header nav button.selected,
+.story-stage .about-button,
+.story-stage .about-button svg {
+  color: #ffffff;
 }
