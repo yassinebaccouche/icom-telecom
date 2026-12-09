@@ -28,9 +28,8 @@ export default function Services({ selected, setSelected, choose }: Props) {
       <div className="section-title-row" data-reveal="right"><h2>Pensé pour votre<br /><span>façon d’être connecté.</span></h2><p>Chez vous. En déplacement. En avance sur demain.<br />Il existe une connexion Icom Telecom faite pour vous.</p></div>
       <div className="service-cards">
         {(Object.keys(services) as Service[]).map((kind, index) => (
-          <button key={kind} data-reveal className={`service-card service-${kind.toLowerCase()}${selected === kind ? " is-selected" : ""}`} onClick={() => { setSelected(kind); }} onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
+          <button key={kind} className={`service-card service-${kind.toLowerCase()}${selected === kind ? " is-selected" : ""}`} onClick={() => { setSelected(kind); }} onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
             <div className="service-card-top"><span>0{index + 1} / {kind === "Mobile" ? "MOBILE" : kind === "Home" ? "DOMICILE" : "ENTREPRISE"}</span><Arrow diagonal /></div>
-            <div className="service-art"><Icon kind={kind} /><div className="art-ring ring-1" /><div className="art-ring ring-2" /><div className="art-ring ring-3" /></div>
             <h3>{kind === "Mobile" ? "La liberté, partout." : kind === "Home" ? "Plus proche de chez vous." : "Votre prochain grand projet."}</h3>
             <p>{kind === "Mobile" ? "Emportez votre monde avec vous." : kind === "Home" ? "Plus de vie. Moins d’attente." : "Les grandes entreprises commencent connectées."}</p>
             <span className="service-explore">Découvrir {kind === "Mobile" ? "le mobile" : kind === "Home" ? "la fibre" : "l’offre entreprise"} <Arrow /></span>
