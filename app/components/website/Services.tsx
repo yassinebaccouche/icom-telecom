@@ -28,7 +28,7 @@ export default function Services({ selected, setSelected, choose }: Props) {
       <div className="section-title-row" data-reveal="right"><h2>Pensé pour votre<br /><span>façon d’être connecté.</span></h2><p>Chez vous. En déplacement. En avance sur demain.<br />Il existe une connexion Icom Telecom faite pour vous.</p></div>
       <div className="service-cards">
         {(Object.keys(services) as Service[]).map((kind, index) => (
-          <button key={kind} data-reveal className={`service-card service-${kind.toLowerCase()}`} onClick={() => { setSelected(kind); document.getElementById("service-details")?.scrollIntoView({ behavior: "smooth", block: "center" }); }} onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
+          <button key={kind} data-reveal className={`service-card service-${kind.toLowerCase()}${selected === kind ? " is-selected" : ""}`} onClick={() => { setSelected(kind); }} onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
             <div className="service-card-top"><span>0{index + 1} / {kind === "Mobile" ? "MOBILE" : kind === "Home" ? "DOMICILE" : "ENTREPRISE"}</span><Arrow diagonal /></div>
             <div className="service-art"><Icon kind={kind} /><div className="art-ring ring-1" /><div className="art-ring ring-2" /><div className="art-ring ring-3" /></div>
             <h3>{kind === "Mobile" ? "La liberté, partout." : kind === "Home" ? "Plus proche de chez vous." : "Votre prochain grand projet."}</h3>
@@ -36,12 +36,6 @@ export default function Services({ selected, setSelected, choose }: Props) {
             <span className="service-explore">Découvrir {kind === "Mobile" ? "le mobile" : kind === "Home" ? "la fibre" : "l’offre entreprise"} <Arrow /></span>
           </button>
         ))}
-      </div>
-      <div className="services-marquee" aria-label="Nos univers connectés">
-        <div className="services-marquee-track">
-          <span>MOBILE <i>•</i> FIBRE <i>•</i> ENTREPRISE <i>•</i> POSSIBILITÉS <i>•</i></span>
-          <span aria-hidden="true">MOBILE <i>•</i> FIBRE <i>•</i> ENTREPRISE <i>•</i> POSSIBILITÉS <i>•</i></span>
-        </div>
       </div>
       <div className="service-detail" id="service-details" data-reveal>
         <div className="service-tabs" role="tablist" aria-label="Offres de connectivité">{(Object.keys(services) as Service[]).map((kind) => <button key={kind} id={`tab-${kind}`} role="tab" aria-selected={selected === kind} aria-controls="service-panel" onClick={() => setSelected(kind)}>{kind === "Mobile" ? "Mobile 5G" : kind === "Home" ? "Fibre domestique" : "Entreprises"}<span>↗</span></button>)}</div>
