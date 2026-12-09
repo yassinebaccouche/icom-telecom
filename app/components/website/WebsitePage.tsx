@@ -10,6 +10,7 @@ import Business from "./Business";
 import FinderSupport from "./FinderSupport";
 import Footer from "./Footer";
 import ChatWidget from "./ChatWidget";
+import LeadModal, { type LeadMode } from "./LeadModal";
 import "./styles/navigation.css";
 import "./styles/content.css";
 import "./styles/sections.css";
@@ -20,6 +21,7 @@ export default function WebsitePage({ onReplay }: { onReplay: () => void }) {
   const businessSection = useRef<HTMLElement>(null);
   const [businessLight, setBusinessLight] = useState(false);
   const [businessReveal, setBusinessReveal] = useState(0);
+  const [leadMode, setLeadMode] = useState<LeadMode | null>(null);
 
   useEffect(() => {
     const section = businessSection.current;
@@ -58,8 +60,9 @@ export default function WebsitePage({ onReplay }: { onReplay: () => void }) {
 
   return (
     <div className={`telecom-site${businessLight ? " is-light" : ""}`} id="connectivity" style={{ "--light-radius": `${businessReveal * 150}%` } as CSSProperties}>
-      <Nav /><Intro /><Services selected={selected} setSelected={setSelected} choose={choose} /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={() => choose("Business")} /><FinderSupport /><Footer onReplay={onReplay} />
+      <Nav openLead={setLeadMode} /><Intro /><Services selected={selected} setSelected={setSelected} choose={choose} /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={() => choose("Business")} /><FinderSupport /><Footer onReplay={onReplay} />
       <ChatWidget />
+      <LeadModal mode={leadMode} onClose={() => setLeadMode(null)} />
     </div>
   );
 }
