@@ -102,8 +102,17 @@
   color: #425c70;
 }
 .telecom-site.is-light .finder-options button.is-picked {
-  background: #e7f2f8;
+  background: #3d7899;
   border-color: #72a7c7;
+  color: #ffffff;
+}
+.telecom-site.is-light .finder-options button.is-picked span,
+.telecom-site.is-light .finder-options button.is-picked svg {
+  color: #ffffff;
+}
+.telecom-site .finder-options button,
+.telecom-site .finder-options button span {
+  color: #ffffff;
 }
 .telecom-site.is-light .footer-bottom,
 .telecom-site.is-light .footer-legal {
@@ -834,4 +843,13 @@
     padding-top: 34px;
   }
   .service-panel h3 { font-size: 38px; }
+}
+
+.telecom-site.is-light .finder-options button {
+  color: #111820;
+}
+.telecom-site.is-light .finder-options button.is-picked,
+.telecom-site.is-light .finder-options button.is-picked span,
+.telecom-site.is-light .finder-options button.is-picked svg {
+  color: #ffffff;
 }
