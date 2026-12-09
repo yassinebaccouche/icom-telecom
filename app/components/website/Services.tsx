@@ -2,10 +2,11 @@ import type { PointerEvent } from "react";
 import type { Service } from "./data";
 import { services } from "./data";
 import { Arrow, Icon } from "./ui";
+import type { LeadMode } from "./LeadModal";
 
-interface Props { selected: Service; setSelected: (service: Service) => void; choose: (service: Service) => void }
+interface Props { selected: Service; setSelected: (service: Service) => void; openLead: (mode: LeadMode) => void }
 
-export default function Services({ selected, setSelected, choose }: Props) {
+export default function Services({ selected, setSelected, openLead }: Props) {
   const handlePointerMove = (event: PointerEvent<HTMLButtonElement>) => {
     const card = event.currentTarget;
     const rect = card.getBoundingClientRect();
@@ -38,7 +39,7 @@ export default function Services({ selected, setSelected, choose }: Props) {
       </div>
       <div className="service-detail" id="service-details" data-reveal>
         <div className="service-tabs" role="tablist" aria-label="Offres de connectivité">{(Object.keys(services) as Service[]).map((kind) => <button key={kind} id={`tab-${kind}`} role="tab" aria-selected={selected === kind} aria-controls="service-panel" onClick={() => setSelected(kind)}>{kind === "Mobile" ? "Mobile 5G" : kind === "Home" ? "Fibre domestique" : "Entreprises"}<span>↗</span></button>)}</div>
-        <div className="service-panel" id="service-panel" role="tabpanel" aria-labelledby={`tab-${selected}`} key={selected}><div><span className="section-kicker">{services[selected].tag}</span><h3>{services[selected].title}</h3></div><div><p>{services[selected].text}</p><ul>{services[selected].features.map((feature) => <li key={feature}><span>↗</span>{feature}</li>)}</ul><button className="solid-link" onClick={() => choose(selected)}>Trouver ma connexion {selected === "Mobile" ? "mobile" : selected === "Home" ? "domicile" : "professionnelle"} <Arrow /></button></div></div>
+        <div className="service-panel" id="service-panel" role="tabpanel" aria-labelledby={`tab-${selected}`} key={selected}><div><span className="section-kicker">{services[selected].tag}</span><h3>{services[selected].title}</h3></div><div><p>{services[selected].text}</p><ul>{services[selected].features.map((feature) => <li key={feature}><span>↗</span>{feature}</li>)}</ul><button className="solid-link" onClick={() => openLead("quote")}>Trouver ma connexion {selected === "Mobile" ? "mobile" : selected === "Home" ? "domicile" : "professionnelle"} <Arrow /></button></div></div>
       </div>
     </section>
   );

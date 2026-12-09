@@ -60,7 +60,7 @@ export default function WebsitePage({ onReplay }: { onReplay: () => void }) {
 
   return (
     <div className={`telecom-site${businessLight ? " is-light" : ""}`} id="connectivity" style={{ "--light-radius": `${businessReveal * 150}%` } as CSSProperties}>
-      <Nav openLead={setLeadMode} /><Intro /><Services selected={selected} setSelected={setSelected} choose={choose} /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={() => choose("Business")} /><FinderSupport /><Footer onReplay={onReplay} />
+      <Nav openLead={setLeadMode} /><Intro /><Services selected={selected} setSelected={setSelected} openLead={setLeadMode} /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={() => choose("Business")} /><FinderSupport /><Footer onReplay={onReplay} />
       <ChatWidget />
       <LeadModal mode={leadMode} onClose={() => setLeadMode(null)} />
     </div>
