@@ -24,8 +24,8 @@ const chapters = [
 		description:
 			"Par la fibre, dans les airs, jusqu’à votre quotidien.\nUn réseau qui travaille sans bruit, pour ne plus vous faire attendre.",
 		caption: "Une technologie invisible. Une raison profondément humaine.",
-		image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=88",
-		position: "center",
+		image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=88",
+		position: "58% center",
 	},
 	{
 		name: "Plus proches",
@@ -35,7 +35,7 @@ const chapters = [
 			"Les bonnes nouvelles. Les grandes conversations. Les petits bonjours.\nCertaines choses sont trop importantes pour être loin.",
 		caption: "Pour les personnes qui font votre monde.",
 		image: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1800&q=88",
-		position: "center",
+		position: "58% center",
 	},
 	{
 		name: "Nouveaux horizons",
@@ -45,7 +45,7 @@ const chapters = [
 			"Le premier rendez-vous. La nouvelle entreprise. La prochaine étape.\nAllez plus loin avec une connexion qui avance avec vous.",
 		caption: "Pour tout ce que vous construisez.",
 		image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=88",
-		position: "center",
+		position: "55% center",
 	},
 	{
 		name: "Votre monde",
@@ -55,7 +55,7 @@ const chapters = [
 			"Les foyers, les entreprises et les communautés.\nDes vies différentes. Une même conviction : nous sommes plus forts, connectés.",
 		caption: "Les gens. Les lieux. Les possibilités.",
 		image: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1800&q=88",
-		position: "center",
+		position: "55% center",
 	},
 	{
 		name: "Icom Telecom",
