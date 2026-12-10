@@ -2,6 +2,40 @@ import { Arrow } from "./ui";
 
 export default function Footer({ onReplay }: { onReplay: () => void }) {
   return (
-    <footer className="site-footer"><div className="site-container"><div className="footer-callout"><div><span className="section-kicker">L&apos;AVENIR EST UNE CONNEXION PARTAGÉE.</span><h2>Allons plus loin.<span>.</span></h2></div><a href="#find-your-fit" aria-label="Trouvez votre connexion"><Arrow diagonal /></a></div><div className="footer-bottom"><a className="site-brand" href="#connectivity"><span className="site-brand-mark">I</span>Icom Telecom<sup>®</sup></a><span>Plus qu&apos;un réseau. Un monde de possibilités.</span><button onClick={onReplay}>Rejouer l&apos;expérience <Arrow /></button></div><div className="footer-legal"><span>© 2026 Icom Telecom. Un avenir connecté.</span><span>Nous sommes meilleurs, connectés.</span><a href="#connectivity">Retour en haut ↑</a></div></div></footer>
+    <footer className="site-footer" data-analytics-section="footer">
+      <div className="site-container">
+        <div className="footer-main">
+          <div className="footer-callout">
+            <span className="section-kicker">UNE CONNEXION, PLUSIEURS POSSIBILITÉS.</span>
+            <h2>Votre prochain<br /><span>chapitre commence ici.</span></h2>
+            <a href="/contact">Trouver votre connexion <Arrow diagonal /></a>
+          </div>
+          <div className="footer-links">
+            <div>
+              <span>EXPLORER</span>
+              <a href="#services">La connectivité</a>
+              <a href="#network">Notre réseau</a>
+              <a href="#business">Pour les entreprises</a>
+            </div>
+            <div>
+              <span>BESOIN D’AIDE ?</span>
+              <a href="#support">Questions fréquentes</a>
+              <a href="/contact">Trouver votre offre</a>
+              <a href="/analytics">Voir les analytics</a>
+              <button data-analytics="footer_replay" onClick={onReplay}>Rejouer l’expérience</button>
+            </div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <a className="site-brand" href="#connectivity"><span className="site-brand-mark">I</span>Icom Telecom<sup>®</sup></a>
+          <p>Plus qu’un réseau.<br />Un monde de possibilités.</p>
+          <a href="#connectivity">Retour en haut ↑</a>
+        </div>
+        <div className="footer-legal">
+          <span>© 2026 Icom Telecom. Tous droits réservés.</span>
+          <span>Nous sommes meilleurs, connectés.</span>
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -1,17 +1,28 @@
-import Globe from "./Globe";
+import Image from "next/image";
 import { Arrow } from "./ui";
 
 export default function Network() {
   return (
     <>
-      <section id="network" className="network-section">
-        <div className="site-container network-layout">
-          <div className="network-copy" data-reveal="left"><span className="section-kicker">03 / LE RÉSEAU QUI SE CACHE DERRIÈRE</span><h2>Invisible.<br />Jusqu’à rendre<br /><span>tout possible.</span></h2><p>Derrière chaque « allô », chaque progrès, chaque moment partagé : un monde de connexions qui fonctionne comme un tout.</p><p className="muted-copy">Notre vision rassemble la fibre, le mobile et une infrastructure intelligente. Pour vous laisser vous concentrer sur l’essentiel : ce que vous voulez faire.</p><a className="text-link" href="#find-your-fit">Explorer les possibilités <Arrow /></a></div>
-          <div className="globe-container" data-reveal="right"><Globe /><div className="network-caption"><span>UN ÉCOSYSTÈME CONNECTÉ</span><span>VISUALISATION RÉSEAU / ILLUSTRATIVE</span></div></div>
+      <section id="network" className="network-section" data-analytics-section="network">
+        <div className="site-container">
+          <div className="network-heading" data-reveal>
+            <span className="section-kicker">03 / POURQUOI CHOISIR ICOM TELECOM</span>
+            <h2>Un partenaire télécom.<br /><span>Un guichet unique.</span></h2>
+          </div>
+          <div className="reason-grid" data-reveal>
+            <article><span>01</span><h3>Performance des réseaux</h3><p>Fibre, mobile 5G et infrastructure pensée pour les usages professionnels.</p><strong>5G+ / Très haut débit</strong></article>
+            <article><span>02</span><h3>Guichet unique</h3><p>Opérateur et intégrateur, nous réunissons les solutions dans un seul parcours.</p><strong>Mobile / Fibre / IT</strong></article>
+            <article><span>03</span><h3>Accompagnement qualité</h3><p>Une équipe qui comprend vos besoins et vous aide à choisir la bonne solution.</p><strong>Conseil / Déploiement</strong></article>
+            <article><span>04</span><h3>Engagement responsable</h3><p>Des choix de technologie et de service pensés pour durer.</p><strong>Performance / Durabilité</strong></article>
+          </div>
+          <div className="network-showcase" data-reveal>
+            <Image src="/images/connected-city.png" alt="Infrastructure de connectivité urbain" fill sizes="(max-width: 700px) calc(100vw - 40px), 100vw" />
+            <div className="network-showcase-shade" />
+            <div><span>RÉSEAUX / MOBILITÉ / CLOUD</span><h3>Une infrastructure pour faire avancer votre entreprise.</h3><a href="/contact">Explorer les possibilités <Arrow /></a></div>
+          </div>
         </div>
-        <div className="network-pillars site-container" data-reveal><div><span>01</span><div><h3>Conçu pour performer.</h3><p>Une infrastructure puissante pour un monde qui ne s’arrête jamais.</p></div><Arrow diagonal /></div><div><span>02</span><div><h3>Conçu autour des personnes.</h3><p>La technologie n’est extraordinaire que lorsqu’elle améliore la vie.</p></div><Arrow diagonal /></div><div><span>03</span><div><h3>Prêt pour demain.</h3><p>Un réseau tourné vers les possibilités de demain.</p></div><Arrow diagonal /></div></div>
       </section>
-      <section className="city-story"><img src="/images/connected-city.png" alt="Une ville côtière à la tombée de la nuit, ses rues illuminées reliant les quartiers" loading="lazy" /><div className="city-overlay" /><div className="city-content site-container" data-reveal="left"><span className="section-kicker">04 / PLUS QU’UNE INFRASTRUCTURE</span><h2>Un million de petits moments.<br /><span>Une connexion puissante.</span></h2><p>L’appel qui vous rapproche de ceux que vous aimez. L’idée qui devient une entreprise.<br />Les instants du quotidien qui deviennent essentiels.</p><a className="light-link" href="#find-your-fit">Faire place aux possibilités <Arrow diagonal /></a></div><span className="city-coordinate">LES GENS. LES LIEUX. LES POSSIBILITÉS. / CONNECTÉS.</span></section>
     </>
   );
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRouter } from "next/navigation";
 import type { Service } from "./data";
 import Nav from "./Nav";
 import Intro from "./Intro";
@@ -9,15 +10,16 @@ import Network from "./Network";
 import Business from "./Business";
 import FinderSupport from "./FinderSupport";
 import Footer from "./Footer";
-import ChatWidget from "./ChatWidget";
 import LeadModal, { type LeadMode } from "./LeadModal";
 import "./styles/navigation.css";
 import "./styles/content.css";
 import "./styles/sections.css";
+import "./styles/business-light.css";
+import "./styles/corporate.css";
 
 export default function WebsitePage({ onReplay }: { onReplay: () => void }) {
+  const router = useRouter();
   const [selected, setSelected] = useState<Service>("Mobile");
-  const [audience, setAudience] = useState<Service | null>(null);
   const businessSection = useRef<HTMLElement>(null);
   const [businessLight, setBusinessLight] = useState(false);
   const [businessReveal, setBusinessReveal] = useState(0);
@@ -53,15 +55,13 @@ export default function WebsitePage({ onReplay }: { onReplay: () => void }) {
     return () => observer.disconnect();
   }, []);
 
-  const choose = (service: Service) => {
-    setAudience(service);
-    document.getElementById("find-your-fit")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  const choose = () => {
+    router.push("/contact");
   };
 
   return (
     <div className={`telecom-site${businessLight ? " is-light" : ""}`} id="connectivity" style={{ "--light-radius": `${businessReveal * 150}%` } as CSSProperties}>
-      <Nav openLead={setLeadMode} /><Intro /><Services selected={selected} setSelected={setSelected} openLead={setLeadMode} /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={() => choose("Business")} /><FinderSupport /><Footer onReplay={onReplay} />
-      <ChatWidget />
+      <Nav openLead={setLeadMode} /><Intro /><Services selected={selected} setSelected={setSelected} openLead={setLeadMode} /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={choose} /><FinderSupport /><Footer onReplay={onReplay} />
       <LeadModal mode={leadMode} onClose={() => setLeadMode(null)} />
     </div>
   );

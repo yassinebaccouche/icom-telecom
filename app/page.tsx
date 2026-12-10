@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Website from "./components/website/WebsitePage";
 import "./hero.css";
 
@@ -13,6 +14,8 @@ const chapters = [
 		description:
 			"Une voix familière. Une idée partagée.\nUn petit moment qui nous rapproche.",
 		caption: "Un appel à la maison. Un monde plus proche.",
+		image: "/images/a-call-home.png",
+		position: "65% center",
 	},
 	{
 		name: "La connexion",
@@ -21,6 +24,8 @@ const chapters = [
 		description:
 			"Par la fibre, dans les airs, jusqu’à votre quotidien.\nUn réseau qui travaille sans bruit, pour ne plus vous faire attendre.",
 		caption: "Une technologie invisible. Une raison profondément humaine.",
+		image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=88",
+		position: "center",
 	},
 	{
 		name: "Plus proches",
@@ -29,6 +34,8 @@ const chapters = [
 		description:
 			"Les bonnes nouvelles. Les grandes conversations. Les petits bonjours.\nCertaines choses sont trop importantes pour être loin.",
 		caption: "Pour les personnes qui font votre monde.",
+		image: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1800&q=88",
+		position: "center",
 	},
 	{
 		name: "Nouveaux horizons",
@@ -37,6 +44,8 @@ const chapters = [
 		description:
 			"Le premier rendez-vous. La nouvelle entreprise. La prochaine étape.\nAllez plus loin avec une connexion qui avance avec vous.",
 		caption: "Pour tout ce que vous construisez.",
+		image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=88",
+		position: "center",
 	},
 	{
 		name: "Votre monde",
@@ -45,6 +54,8 @@ const chapters = [
 		description:
 			"Les foyers, les entreprises et les communautés.\nDes vies différentes. Une même conviction : nous sommes plus forts, connectés.",
 		caption: "Les gens. Les lieux. Les possibilités.",
+		image: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1800&q=88",
+		position: "center",
 	},
 	{
 		name: "Icom Telecom",
@@ -53,6 +64,8 @@ const chapters = [
 		description:
 			"Mobile. Fibre. Entreprises.\nQuelle que soit la prochaine étape, avançons ensemble.",
 		caption: "Plus qu’un réseau. Icom Telecom.",
+		image: "/images/connected-city.png",
+		position: "62% center",
 	},
 ];
 
@@ -183,31 +196,32 @@ export default function App() {
 			<div className="cinematic" ref={cinematic}>
 				<div className={`stage story-stage story-chapter-${chapter}`}>
 					<div className="story-photography" aria-hidden="true">
-						<img
-							className={`story-photo story-photo-person ${
-								chapter < 3 ? "is-visible" : ""
-							}`}
-							src="/images/a-call-home.png"
-							alt=""
-							fetchPriority="high"
-							style={{
-								transform: `scale(${
-									1.025 + Math.min(progress, 0.5) * 0.12
-								})`,
-							}}
-						/>
-						<img
-							className={`story-photo story-photo-city ${
-								chapter >= 3 ? "is-visible" : ""
-							}`}
-							src="/images/connected-city.png"
-							alt=""
-							style={{
-								transform: `scale(${
-									1.12 - Math.max(0, progress - 0.5) * 0.16
-								})`,
-							}}
-						/>
+						{chapters.map((item, index) => {
+							const opacity =
+								index === chapter
+									? lastChapter
+										? 1
+										: 1 - local
+									: index === chapter + 1
+										? local
+										: 0;
+							return (
+								<Image
+									key={item.name}
+									className={`story-photo ${index === chapter ? "is-visible" : ""}`}
+									src={item.image}
+									alt=""
+									fill
+									sizes="100vw"
+									priority={index === 0}
+									style={{
+										opacity,
+										objectPosition: item.position,
+										transform: `scale(${1.04 + local * 0.08})`,
+									}}
+								/>
+							);
+						})}
 						<div className="story-shade" />
 					</div>
 					<header className="header">
@@ -216,12 +230,14 @@ export default function App() {
 							onClick={() => goTo(0)}
 							aria-label="Accueil Icom Telecom"
 						>
-							<span className="logo-mark">
-								<i />
-								<i />
-								<i />
-								<i />
-							</span>
+							<Image
+								className="logo-mark"
+								src="/images/icom-logo.jpg"
+								alt=""
+								width={44}
+								height={44}
+								priority
+							/>
 							Icom Telecom<span className="wordmark-dot">®</span>
 						</button>
 						<nav aria-label="Navigation principale">
@@ -239,7 +255,6 @@ export default function App() {
 					</div>
 					<section
 						className="story-copy"
-						key={chapter}
 						aria-live="polite"
 						style={{ opacity: copyOpacity }}
 					>
@@ -264,7 +279,7 @@ export default function App() {
 							</button>
 						)}
 					</section>
-					<div className="story-caption" key={`caption-${chapter}`}>
+					<div className="story-caption">
 						<span>LES MOMENTS QUI COMPTENT.</span>
 						<p>{current.caption}</p>
 					</div>
@@ -278,6 +293,8 @@ export default function App() {
 								<button
 									key={item.name}
 									className={index === chapter ? "is-current" : index < chapter ? "is-complete" : ""}
+									data-analytics="story_chapter"
+									data-analytics-label={item.name}
 									onClick={() => goTo(index)}
 									aria-label={`Chapitre ${index + 1} : ${item.name}`}
 									aria-current={index === chapter ? "step" : undefined}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import CookieConsent from "./CookieConsent";
+import AnalyticsClient from "./AnalyticsClient";
 import "./globals.css";
 import "./index.css";
 
@@ -17,6 +18,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Icom Telecom — Un monde plus proche",
   description: "Solutions mobiles, fibre et professionnelles pour un monde plus connecté.",
+  icons: {
+    icon: "/images/icom-logo.jpg",
+  },
 };
 
 export const viewport: Viewport = {
@@ -34,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {children}
         <CookieConsent />
+        <AnalyticsClient />
       </body>
     </html>
   );

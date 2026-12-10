@@ -1,0 +1,2277 @@
+/* Bright, editorial business theme for the post-hero website. */
+.telecom-site {
+  --brand-red: #d52027;
+  --brand-red-dark: #ad171d;
+  --brand-ink: #111820;
+  --brand-muted: #59636c;
+  --brand-paper: #f4f2ed;
+  --brand-line: #d8d5ce;
+  background: var(--brand-paper);
+  color: var(--brand-ink);
+}
+
+body .telecom-site,
+body .telecom-site * {
+  color: var(--brand-ink) !important;
+}
+
+body .telecom-site .section-kicker,
+body .telecom-site .network-pillars > div > span,
+body .telecom-site .footer-callout h2 span {
+  color: var(--brand-red) !important;
+}
+
+body .telecom-site .site-nav,
+body .telecom-site .services-section,
+body .telecom-site .finder-section,
+body .telecom-site .site-footer {
+  background: #ffffff;
+}
+
+body .telecom-site .site-intro,
+body .telecom-site .network-section,
+body .telecom-site .support-section {
+  background: var(--brand-paper);
+}
+
+body .telecom-site .site-intro {
+  background:
+    radial-gradient(circle at 92% 18%, rgba(213, 32, 39, .09), transparent 32%),
+    var(--brand-paper);
+}
+
+body .telecom-site .network-section {
+  background:
+    radial-gradient(circle at 84% 48%, rgba(213, 32, 39, .08), transparent 34%),
+    var(--brand-paper);
+}
+
+body .telecom-site .site-nav {
+  border-block-color: var(--brand-line);
+  box-shadow: 0 12px 35px rgba(17, 24, 32, .06);
+}
+
+body .telecom-site .site-nav::after {
+  background: linear-gradient(90deg, var(--brand-red), transparent);
+}
+
+body .telecom-site .site-links,
+body .telecom-site .intro-grid .muted-copy,
+body .telecom-site .network-copy > p,
+body .telecom-site .network-copy > .muted-copy,
+body .telecom-site .network-pillars p,
+body .telecom-site .support-section > div > p,
+body .telecom-site .faq-list details p,
+body .telecom-site .finder-section > p,
+body .telecom-site .finder-result p,
+body .telecom-site .availability-note,
+body .telecom-site .footer-bottom > span,
+body .telecom-site .footer-legal {
+  color: var(--brand-muted) !important;
+}
+
+body .telecom-site .site-links a:hover,
+body .telecom-site .site-nav-cta:hover {
+  color: var(--brand-red) !important;
+}
+
+body .telecom-site .site-nav-cta,
+body .telecom-site .text-link,
+body .telecom-site .footer-callout > a {
+  border-color: var(--brand-red) !important;
+}
+
+body .telecom-site .principles-strip,
+body .telecom-site .network-pillars,
+body .telecom-site .network-pillars > div + div,
+body .telecom-site .faq-list,
+body .telecom-site .faq-list details,
+body .telecom-site .site-footer,
+body .telecom-site .footer-callout,
+body .telecom-site .footer-bottom,
+body .telecom-site .footer-legal {
+  border-color: var(--brand-line) !important;
+}
+
+body .telecom-site .service-card,
+body .telecom-site .service-detail,
+body .telecom-site .service-panel,
+body .telecom-site .finder-options button,
+body .telecom-site .finder-result,
+body .telecom-site .faq-list details {
+  border-color: var(--brand-line) !important;
+  background: #ffffff !important;
+  box-shadow: 0 14px 40px rgba(17, 24, 32, .06);
+}
+
+body .telecom-site .service-card {
+  border: 1px solid var(--brand-line) !important;
+}
+
+body .telecom-site .service-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  margin-top: 18px;
+}
+
+body .telecom-site .service-brand-logo {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--brand-red);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+body .telecom-site .service-ecosystem-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+body .telecom-site .offer-visual {
+  position: relative;
+  height: 230px;
+  margin-top: 26px;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 72% 22%, rgba(213, 32, 39, .24), transparent 34%),
+    linear-gradient(145deg, #f1f3f4, #dce4e8);
+}
+
+body .telecom-site .offer-visual-home {
+  background:
+    radial-gradient(circle at 72% 22%, rgba(42, 126, 150, .22), transparent 34%),
+    linear-gradient(145deg, #f1f5f5, #dae8e9);
+}
+
+body .telecom-site .offer-visual-business {
+  background:
+    radial-gradient(circle at 72% 22%, rgba(31, 83, 120, .22), transparent 34%),
+    linear-gradient(145deg, #f1f4f6, #d9e3eb);
+}
+
+body .telecom-site .offer-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(17, 24, 32, .72), transparent 68%);
+}
+
+body .telecom-site .offer-visual-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .34;
+  background-image:
+    linear-gradient(rgba(17, 24, 32, .12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 24, 32, .12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(135deg, #000, transparent 74%);
+}
+
+body .telecom-site .offer-visual-orbit {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 130px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(17, 24, 32, .22);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+body .telecom-site .offer-visual-orbit-one {
+  width: 178px;
+  border-color: rgba(213, 32, 39, .25);
+}
+
+body .telecom-site .offer-visual-orbit-two {
+  width: 82px;
+  border-style: dashed;
+}
+
+body .telecom-site .offer-visual-icon {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(213, 32, 39, .28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .78);
+  color: var(--brand-red);
+  box-shadow: 0 18px 40px rgba(17, 24, 32, .14);
+  transform: translate(-50%, -50%);
+}
+
+body .telecom-site .offer-visual-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+body .telecom-site .offer-visual > span {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 16px;
+  color: #ffffff !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.2px;
+}
+
+body .telecom-site .offer-logo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 22px 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--brand-line);
+}
+
+body .telecom-site .offer-logo-strip > span {
+  color: var(--brand-muted) !important;
+  font: 700 7px var(--mono);
+  letter-spacing: 1px;
+}
+
+body .telecom-site .offer-logo-strip > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+body .telecom-site .offer-logo-strip img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+body .telecom-site .service-card:hover,
+body .telecom-site .finder-options button:hover {
+  border-color: var(--brand-red) !important;
+  box-shadow: 0 18px 45px rgba(213, 32, 39, .10);
+}
+
+body .telecom-site .service-tabs {
+  border-color: var(--brand-line) !important;
+  background: #ebe8e2 !important;
+}
+
+body .telecom-site .service-tabs button {
+  border-color: var(--brand-line) !important;
+}
+
+body .telecom-site .service-card.is-selected,
+body .telecom-site .service-card.is-selected *,
+body .telecom-site .service-tabs button[aria-selected="true"],
+body .telecom-site .service-tabs button[aria-selected="true"] *,
+body .telecom-site .finder-options button.is-picked,
+body .telecom-site .finder-options button.is-picked *,
+body .telecom-site .nav-quote,
+body .telecom-site .nav-quote *,
+body .telecom-site .solid-link,
+body .telecom-site .solid-link *,
+body .telecom-site .lead-submit,
+body .telecom-site .lead-submit * {
+  color: #ffffff !important;
+}
+
+body .telecom-site .service-card.is-selected,
+body .telecom-site .service-tabs button[aria-selected="true"],
+body .telecom-site .finder-options button.is-picked {
+  border-color: var(--brand-red) !important;
+  background: var(--brand-red) !important;
+  box-shadow: none;
+}
+
+body .telecom-site .service-tabs button[aria-selected="true"] {
+  box-shadow: inset 0 -3px 0 var(--brand-red-dark) !important;
+}
+
+body .telecom-site .nav-quote,
+body .telecom-site .solid-link,
+body .telecom-site .lead-submit {
+  border-color: var(--brand-red) !important;
+  background: var(--brand-red) !important;
+}
+
+body .telecom-site .nav-quote:hover,
+body .telecom-site .solid-link:hover,
+body .telecom-site .lead-submit:hover {
+  background: var(--brand-red-dark) !important;
+}
+
+body .telecom-site .nav-partner {
+  border-color: var(--brand-ink) !important;
+}
+
+body .telecom-site .business-section {
+  background:
+    radial-gradient(circle at 12% 80%, rgba(213, 32, 39, .09), transparent 32%),
+    #ffffff;
+}
+
+/* Modern editorial concept */
+body .telecom-site {
+  --brand-paper: #f7f6f2;
+  --brand-ink: #121820;
+  --brand-muted: #65717d;
+  --brand-line: #dedbd3;
+  background: var(--brand-paper);
+}
+
+body .telecom-site .site-container {
+  width: min(92%, 1240px);
+}
+
+body .telecom-site .site-nav {
+  min-height: 78px;
+  padding-inline: clamp(20px, 4.2vw, 68px);
+  background: rgba(247, 246, 242, .94) !important;
+  border-bottom: 1px solid var(--brand-line) !important;
+  box-shadow: 0 12px 35px rgba(17, 24, 32, .04);
+}
+
+body .telecom-site .site-nav-menu {
+  display: contents;
+}
+
+body .telecom-site .nav-menu-button {
+  display: none;
+}
+
+body .telecom-site .site-brand {
+  font-size: 20px;
+  letter-spacing: -.04em;
+}
+
+body .telecom-site .site-links {
+  color: var(--brand-muted) !important;
+  font-size: 11px;
+}
+
+body .telecom-site .site-nav-actions {
+  margin-left: auto;
+}
+
+body .telecom-site .nav-partner,
+body .telecom-site .nav-quote {
+  min-height: 44px;
+  border-radius: 999px;
+  padding-inline: 18px;
+}
+
+body .telecom-site .site-intro {
+  padding-block: clamp(72px, 9vw, 128px) clamp(72px, 8vw, 110px);
+}
+
+body .telecom-site .section-kicker {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+body .telecom-site .intro-grid {
+  gap: clamp(48px, 8vw, 120px);
+  margin-block: clamp(56px, 7vw, 92px);
+}
+
+body .telecom-site .intro-grid h2,
+body .telecom-site .section-title-row h2,
+body .telecom-site .network-copy h2,
+body .telecom-site .business-copy h2,
+body .telecom-site .finder-heading h2,
+body .telecom-site .support-section h2 {
+  font-weight: 560;
+  letter-spacing: -.065em;
+}
+
+body .telecom-site .intro-grid h2 span,
+body .telecom-site .section-title-row h2 span,
+body .telecom-site .network-copy h2 span,
+body .telecom-site .business-copy h2 span,
+body .telecom-site .finder-heading h2 span,
+body .telecom-site .support-section h2 span {
+  color: #87949f !important;
+}
+
+body .telecom-site .intro-grid > div > p:first-child {
+  max-width: 540px;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+
+body .telecom-site .intro-grid .muted-copy {
+  max-width: 530px;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+body .telecom-site .principles-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--brand-line) !important;
+  background: rgba(255, 255, 255, .55);
+}
+
+body .telecom-site .principles-strip > div {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 5px 14px;
+  padding: 26px;
+}
+
+body .telecom-site .principles-strip > div + div {
+  border-left: 1px solid var(--brand-line);
+}
+
+body .telecom-site .principles-strip > div > span {
+  grid-row: 1 / 3;
+  color: var(--brand-red) !important;
+  font: 700 9px var(--mono);
+}
+
+body .telecom-site .principles-strip strong {
+  font-size: 13px;
+}
+
+body .telecom-site .principles-strip p {
+  color: var(--brand-muted) !important;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+body .telecom-site .services-section {
+  padding-block: clamp(82px, 9vw, 126px);
+  background: #ffffff !important;
+}
+
+body .telecom-site .section-title-row {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: end;
+  gap: 60px;
+  margin-block: 48px 54px;
+}
+
+body .telecom-site .section-title-row > p {
+  justify-self: end;
+  max-width: 430px;
+  color: var(--brand-muted) !important;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+body .telecom-site .service-cards {
+  gap: 16px;
+}
+
+body .telecom-site .service-card {
+  min-height: 300px;
+  padding: 28px;
+  border-radius: 0;
+  background: #f7f6f2 !important;
+  box-shadow: none !important;
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+body .telecom-site .service-card:hover {
+  transform: translateY(-5px);
+}
+
+body .telecom-site .service-card.is-selected {
+  background: var(--brand-red) !important;
+}
+
+body .telecom-site .service-card.is-selected p,
+body .telecom-site .service-card.is-selected .service-explore,
+body .telecom-site .service-card.is-selected .service-card-top {
+  color: rgba(255, 255, 255, .82) !important;
+}
+
+body .telecom-site .service-card h3 {
+  margin-top: 42px;
+  font-size: clamp(24px, 2.2vw, 34px);
+  letter-spacing: -.04em;
+}
+
+body .telecom-site .service-card .service-explore {
+  padding-top: 18px;
+  border-top: 1px solid var(--brand-line);
+}
+
+body .telecom-site .service-detail {
+  margin-top: 20px;
+  border-radius: 0;
+  background: #ffffff !important;
+}
+
+body .telecom-site .service-panel {
+  padding: clamp(30px, 5vw, 68px);
+}
+
+body .telecom-site .network-section {
+  padding-block: clamp(90px, 10vw, 145px);
+}
+
+body .telecom-site .network-layout {
+  grid-template-columns: minmax(0, .85fr) minmax(420px, 1.15fr);
+  gap: clamp(50px, 8vw, 110px);
+}
+
+body .telecom-site .network-copy h2 {
+  margin-top: 30px;
+}
+
+body .telecom-site .network-visual {
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+  background: #d9d9d2;
+}
+
+body .telecom-site .network-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body .telecom-site .network-visual:hover img {
+  transform: scale(1.035);
+}
+
+body .telecom-site .network-visual-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(17, 24, 32, .82), rgba(17, 24, 32, .06) 65%);
+}
+
+body .telecom-site .network-visual-label {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 28px;
+  display: grid;
+  gap: 8px;
+  color: #ffffff !important;
+}
+
+body .telecom-site .network-visual-label span {
+  color: #d9e5ec !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.4px;
+}
+
+body .telecom-site .network-visual-label strong {
+  max-width: 12ch;
+  color: #ffffff !important;
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+
+body .telecom-site .network-stat {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: grid;
+  gap: 3px;
+  padding: 14px 18px;
+  background: rgba(247, 246, 242, .92);
+}
+
+body .telecom-site .network-stat strong {
+  color: var(--brand-red) !important;
+  font-size: 22px;
+}
+
+body .telecom-site .network-stat span {
+  color: var(--brand-muted) !important;
+  font-size: 9px;
+}
+
+body .telecom-site .network-pillars {
+  margin-top: clamp(58px, 7vw, 92px);
+  border: 1px solid var(--brand-line) !important;
+}
+
+body .telecom-site .network-pillars > div {
+  padding: 26px;
+}
+
+body .telecom-site .network-pillars > div + div {
+  border-left: 1px solid var(--brand-line) !important;
+}
+
+body .telecom-site .business-section {
+  padding-block: clamp(90px, 10vw, 140px);
+}
+
+body .telecom-site .business-grid {
+  gap: clamp(54px, 8vw, 110px);
+}
+
+body .telecom-site .business-art {
+  min-height: 560px;
+  border: 0;
+  background: #d9d9d2;
+}
+
+body .telecom-site .business-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body .telecom-site .business-art-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(17, 24, 32, .72), transparent 58%);
+}
+
+body .telecom-site .business-art-label {
+  left: 28px;
+  bottom: 28px;
+  color: #ffffff !important;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+body .telecom-site .business-feature {
+  min-height: 90px;
+  border-bottom-color: var(--brand-line) !important;
+}
+
+body .telecom-site .finder-section {
+  width: min(92%, 1240px);
+  padding-block: clamp(90px, 10vw, 140px);
+}
+
+body .telecom-site .finder-heading {
+  display: grid;
+  grid-template-columns: 1fr .65fr;
+  align-items: end;
+  gap: 60px;
+}
+
+body .telecom-site .finder-heading .section-kicker {
+  grid-column: 1 / -1;
+}
+
+body .telecom-site .finder-heading h2 {
+  margin: 30px 0 0;
+}
+
+body .telecom-site .finder-heading p {
+  max-width: 430px;
+  justify-self: end;
+  color: var(--brand-muted) !important;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+body .telecom-site .finder-options {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 52px;
+}
+
+body .telecom-site .finder-options button {
+  min-height: 128px;
+  grid-template-columns: 48px 1fr 18px;
+  border-radius: 0;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+body .telecom-site .finder-options button small {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--brand-muted) !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.2px;
+}
+
+body .telecom-site .finder-option-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--brand-line);
+  border-radius: 50%;
+}
+
+body .telecom-site .finder-options button.is-picked .finder-option-icon {
+  border-color: rgba(255, 255, 255, .55);
+}
+
+body .telecom-site .finder-result {
+  min-height: 0;
+  margin-top: 16px;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 0;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+body .telecom-site .finder-placeholder {
+  min-height: 120px;
+  border: 1px dashed var(--brand-line);
+  background: transparent;
+}
+
+body .telecom-site .finder-result-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+body .telecom-site .finder-result-actions .text-link {
+  margin-top: 0;
+}
+
+body .telecom-site .support-section {
+  padding-block: clamp(90px, 10vw, 140px);
+}
+
+body .telecom-site .faq-list details {
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body .telecom-site .site-footer {
+  background: #111820 !important;
+}
+
+body .telecom-site .site-footer,
+body .telecom-site .site-footer * {
+  color: #edf2f7 !important;
+}
+
+body .telecom-site .site-footer .section-kicker,
+body .telecom-site .footer-callout h2 span {
+  color: #f06a70 !important;
+}
+
+body .telecom-site .footer-callout,
+body .telecom-site .footer-bottom,
+body .telecom-site .footer-legal {
+  border-color: #33404c !important;
+}
+
+@media (max-width: 900px) {
+  body .telecom-site .site-nav {
+    min-height: 68px;
+    padding-inline: 20px;
+  }
+
+  body .telecom-site .site-nav-menu {
+    display: none;
+  }
+
+  body .telecom-site .nav-menu-button {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    margin-left: auto;
+    border: 1px solid var(--brand-line);
+    border-radius: 50%;
+  }
+
+  body .telecom-site .nav-menu-button span {
+    width: 16px;
+    height: 1px;
+    background: var(--brand-ink);
+    transition: 180ms ease;
+  }
+
+  body .telecom-site .site-nav-menu.is-open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 20px;
+    padding: 22px 20px 24px;
+    border-bottom: 1px solid var(--brand-line);
+    background: #ffffff;
+    box-shadow: 0 24px 55px rgba(17, 24, 32, .12);
+  }
+
+  body .telecom-site .site-links {
+    display: grid !important;
+    gap: 0;
+  }
+
+  body .telecom-site .site-links a {
+    padding-block: 15px;
+    border-bottom: 1px solid var(--brand-line);
+  }
+
+  body .telecom-site .site-nav-actions {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  body .telecom-site .nav-partner,
+  body .telecom-site .nav-quote {
+    display: inline-flex !important;
+  }
+
+  body .telecom-site .intro-grid,
+  body .telecom-site .section-title-row,
+  body .telecom-site .finder-heading {
+    grid-template-columns: 1fr;
+  }
+
+  body .telecom-site .section-title-row > p,
+  body .telecom-site .finder-heading p {
+    justify-self: start;
+  }
+
+  body .telecom-site .principles-strip {
+    grid-template-columns: 1fr;
+  }
+
+  body .telecom-site .principles-strip > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--brand-line);
+  }
+
+  body .telecom-site .network-layout,
+  body .telecom-site .business-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body .telecom-site .network-visual,
+  body .telecom-site .business-art {
+    min-height: 470px;
+  }
+
+  body .telecom-site .finder-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  body .telecom-site .site-container,
+  body .telecom-site .finder-section {
+    width: calc(100% - 40px);
+  }
+
+  body .telecom-site .site-brand {
+    font-size: 18px;
+  }
+
+  body .telecom-site .site-brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  body .telecom-site .site-intro,
+  body .telecom-site .services-section,
+  body .telecom-site .network-section,
+  body .telecom-site .business-section,
+  body .telecom-site .finder-section,
+  body .telecom-site .support-section {
+    padding-block: 68px;
+  }
+
+  body .telecom-site .intro-grid {
+    gap: 28px;
+    margin-block: 42px 48px;
+  }
+
+  body .telecom-site .intro-grid h2,
+  body .telecom-site .section-title-row h2,
+  body .telecom-site .network-copy h2,
+  body .telecom-site .business-copy h2,
+  body .telecom-site .finder-heading h2,
+  body .telecom-site .support-section h2 {
+    font-size: clamp(38px, 11vw, 54px);
+  }
+
+  body .telecom-site .principles-strip > div {
+    padding: 22px;
+  }
+
+  body .telecom-site .section-title-row {
+    gap: 22px;
+    margin-block: 38px 34px;
+  }
+
+  body .telecom-site .service-cards {
+    grid-auto-columns: min(84vw, 315px);
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+
+  body .telecom-site .service-card {
+    min-height: 270px;
+    padding: 24px;
+  }
+
+  body .telecom-site .service-detail {
+    margin-top: 14px;
+  }
+
+  body .telecom-site .service-tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  body .telecom-site .service-tabs button {
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: 9px;
+  }
+
+  body .telecom-site .service-panel {
+    padding: 24px 18px;
+  }
+
+  body .telecom-site .network-layout {
+    gap: 42px;
+  }
+
+  body .telecom-site .network-visual,
+  body .telecom-site .business-art {
+    min-height: 390px;
+  }
+
+  body .telecom-site .network-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  body .telecom-site .network-pillars > div + div {
+    border-left: 0 !important;
+    border-top: 1px solid var(--brand-line) !important;
+  }
+
+  body .telecom-site .business-grid {
+    gap: 42px;
+  }
+
+  body .telecom-site .finder-heading {
+    gap: 20px;
+  }
+
+  body .telecom-site .finder-options {
+    gap: 10px;
+    margin-top: 38px;
+  }
+
+  body .telecom-site .finder-options button {
+    min-height: 104px;
+    padding: 16px;
+  }
+
+  body .telecom-site .finder-result-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  body .telecom-site .finder-result-actions .solid-link {
+    width: 100%;
+  }
+
+  body .telecom-site .support-section {
+    grid-template-columns: 1fr;
+  }
+
+  body .telecom-site .footer-callout {
+    align-items: flex-start;
+  }
+
+  body .telecom-site .footer-callout h2 {
+    font-size: 44px;
+  }
+}
+
+/* Immersive connection explorer — replaces the card-grid concept */
+body .telecom-site .services-section {
+  width: 100%;
+  padding-inline: max(4%, calc((100% - 1240px) / 2));
+  background: #08111c !important;
+  color: #ffffff !important;
+}
+
+body .telecom-site .services-section .section-kicker,
+body .telecom-site .services-section .section-kicker span {
+  color: #e57a80 !important;
+}
+
+body .telecom-site .services-section .section-title-row h2 {
+  color: #ffffff !important;
+}
+
+body .telecom-site .services-section .section-title-row h2 span {
+  color: #7f91a3 !important;
+}
+
+body .telecom-site .services-section .section-title-row > p {
+  color: #9cabb9 !important;
+}
+
+body .telecom-site .service-explorer {
+  display: grid;
+  grid-template-columns: minmax(280px, .72fr) minmax(0, 1.28fr);
+  gap: 14px;
+  margin-top: 56px;
+}
+
+body .telecom-site .service-selector {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+body .telecom-site .service-card {
+  min-height: 146px;
+  display: grid;
+  grid-template-columns: 34px 1fr 24px;
+  align-items: start;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #263547 !important;
+  border-radius: 0;
+  background: #0d1824 !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  text-align: left;
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+body .telecom-site .service-card:hover {
+  transform: translateX(5px);
+  border-color: #4d6174 !important;
+}
+
+body .telecom-site .service-card.is-selected {
+  border-color: var(--brand-red) !important;
+  background: var(--brand-red) !important;
+}
+
+body .telecom-site .service-card-number {
+  color: #7890a5 !important;
+  font: 700 9px var(--mono);
+  letter-spacing: 1.2px;
+}
+
+body .telecom-site .service-card-copy {
+  display: grid;
+  gap: 7px;
+}
+
+body .telecom-site .service-card-copy small {
+  color: #7890a5 !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.3px;
+}
+
+body .telecom-site .service-card-copy strong {
+  max-width: 16ch;
+  color: #ffffff !important;
+  font-size: clamp(19px, 1.7vw, 25px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+body .telecom-site .service-card-copy > span {
+  max-width: 28ch;
+  color: #9cabb9 !important;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+body .telecom-site .service-card-arrow {
+  justify-self: end;
+  color: #f06a70 !important;
+}
+
+body .telecom-site .service-card.is-selected .service-card-number,
+body .telecom-site .service-card.is-selected .service-card-copy small,
+body .telecom-site .service-card.is-selected .service-card-copy > span,
+body .telecom-site .service-card.is-selected .service-card-arrow {
+  color: rgba(255, 255, 255, .76) !important;
+}
+
+body .telecom-site .service-detail {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #263547 !important;
+  border-radius: 0;
+  background: #0d1824 !important;
+  box-shadow: none !important;
+}
+
+body .telecom-site .service-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  grid-template-rows: 590px;
+  height: 590px;
+  min-height: 458px;
+  gap: 0;
+  padding: 0;
+  background: #0d1824 !important;
+}
+
+body .telecom-site .service-panel-media {
+  position: relative;
+  min-height: 458px;
+  overflow: hidden;
+  background: #172535;
+}
+
+body .telecom-site .service-panel-media img {
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body .telecom-site .service-panel-media:hover img {
+  transform: scale(1.035);
+}
+
+body .telecom-site .service-panel-media-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(3, 9, 16, .82), transparent 62%);
+}
+
+body .telecom-site .service-panel-media > span {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  color: #ffffff !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.4px;
+}
+
+body .telecom-site .service-panel-copy {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  height: 590px;
+  padding: clamp(32px, 3.2vw, 42px);
+  background: #0d1824 !important;
+}
+
+body .telecom-site .service-panel-copy .section-kicker {
+  color: #f06a70 !important;
+}
+
+body .telecom-site .service-panel-copy h3 {
+  max-width: 12ch;
+  margin: 22px 0 18px;
+  color: #ffffff !important;
+  font-size: clamp(38px, 3.2vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  white-space: pre-line;
+}
+
+body .telecom-site .service-panel-copy > p {
+  max-width: 480px;
+  color: #9cabb9 !important;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+body .telecom-site .service-panel-copy ul {
+  width: 100%;
+  display: grid;
+  gap: 0;
+  margin: 20px 0 24px;
+  padding: 0;
+}
+
+body .telecom-site .service-panel-copy li {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid #263547;
+  color: #d8e1e8 !important;
+  font-size: 11px;
+}
+
+body .telecom-site .service-panel-copy li > span {
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d52027;
+  border-radius: 50%;
+  color: #f06a70 !important;
+  font-size: 9px;
+}
+
+body .telecom-site .service-panel-copy .solid-link {
+  min-height: 48px;
+  border-radius: 999px;
+  padding-inline: 20px;
+}
+
+@media (max-width: 900px) {
+  body .telecom-site .service-explorer {
+    grid-template-columns: 1fr;
+  }
+
+  body .telecom-site .service-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body .telecom-site .service-card {
+    min-height: 148px;
+    grid-template-columns: 26px 1fr;
+    padding: 18px;
+  }
+
+  body .telecom-site .service-card-arrow {
+    display: none;
+  }
+
+  body .telecom-site .service-card-copy > span {
+    display: none;
+  }
+
+  body .telecom-site .service-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+  }
+}
+
+@media (max-width: 700px) {
+  body .telecom-site .services-section {
+    width: 100%;
+    padding-inline: 20px;
+  }
+
+  body .telecom-site .service-explorer {
+    gap: 10px;
+    margin-top: 34px;
+  }
+
+  body .telecom-site .service-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  body .telecom-site .service-card {
+    min-height: 86px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 13px 10px;
+  }
+
+  body .telecom-site .service-card-copy strong {
+    display: none;
+  }
+
+  body .telecom-site .service-card:hover {
+    transform: none;
+  }
+
+  body .telecom-site .service-card-number {
+    font-size: 8px;
+  }
+
+  body .telecom-site .service-card-copy {
+    gap: 4px;
+  }
+
+  body .telecom-site .service-card-copy small {
+    font-size: 7px;
+  }
+
+  body .telecom-site .service-card-copy strong {
+    max-width: 10ch;
+    font-size: 14px;
+    line-height: 1.12;
+  }
+
+  body .telecom-site .service-panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  body .telecom-site .service-panel-media {
+    min-height: 280px;
+  }
+
+  body .telecom-site .service-panel-media > span {
+    left: 18px;
+    bottom: 18px;
+  }
+
+  body .telecom-site .service-panel-copy {
+    height: auto;
+    padding: 28px 22px 30px;
+  }
+
+  body .telecom-site .service-panel-copy h3 {
+    margin-block: 20px 18px;
+    font-size: clamp(38px, 11vw, 50px);
+  }
+
+  body .telecom-site .service-panel-copy > p {
+    font-size: 12px;
+  }
+
+  body .telecom-site .service-panel-copy ul {
+    margin-block: 22px 26px;
+  }
+
+  body .telecom-site .service-panel-copy .solid-link {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Section 02: simple, editorial connection explorer */
+body .telecom-site .services-section {
+  padding-block: clamp(82px, 9vw, 128px);
+}
+
+body .telecom-site .service-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 50px;
+}
+
+body .telecom-site .service-card {
+  position: relative;
+  min-height: 188px;
+  display: grid;
+  grid-template-columns: 34px 1fr 28px;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 0;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  text-align: left;
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+body .telecom-site .service-card:hover {
+  transform: translateY(-4px);
+  border-color: #b7b2a8 !important;
+}
+
+body .telecom-site .service-card.is-selected {
+  border-color: var(--brand-red) !important;
+  background: var(--brand-red) !important;
+  box-shadow: none !important;
+}
+
+body .telecom-site .service-card-number {
+  color: var(--brand-muted) !important;
+  font: 700 9px var(--mono);
+  letter-spacing: 1.2px;
+}
+
+body .telecom-site .service-card-icon {
+  grid-column: 2;
+  grid-row: 1;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--brand-line);
+  border-radius: 50%;
+  color: var(--brand-red) !important;
+}
+
+body .telecom-site .service-card-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+body .telecom-site .service-card-copy {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  gap: 7px;
+}
+
+body .telecom-site .service-card-copy small {
+  color: var(--brand-muted) !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.2px;
+}
+
+body .telecom-site .service-card-copy strong {
+  max-width: 15ch;
+  font-size: clamp(19px, 1.8vw, 25px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+body .telecom-site .service-card-copy > span {
+  max-width: 28ch;
+  color: var(--brand-muted) !important;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+body .telecom-site .service-card-arrow {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  color: var(--brand-red) !important;
+}
+
+body .telecom-site .service-card.is-selected .service-card-number,
+body .telecom-site .service-card.is-selected .service-card-copy small,
+body .telecom-site .service-card.is-selected .service-card-copy > span,
+body .telecom-site .service-card.is-selected .service-card-arrow {
+  color: rgba(255, 255, 255, .78) !important;
+}
+
+body .telecom-site .service-card.is-selected .service-card-icon {
+  border-color: rgba(255, 255, 255, .55);
+  color: #ffffff !important;
+}
+
+body .telecom-site .service-card.is-selected .service-card-copy strong {
+  color: #ffffff !important;
+}
+
+body .telecom-site .service-detail {
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 0;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+body .telecom-site .service-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  min-height: 590px;
+  gap: 0;
+  padding: 0;
+}
+
+body .telecom-site .service-panel-media {
+  position: relative;
+  min-height: 590px;
+  overflow: hidden;
+  background: #d9d9d2;
+}
+
+body .telecom-site .service-panel-media img {
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body .telecom-site .service-panel-media:hover img {
+  transform: scale(1.035);
+}
+
+body .telecom-site .service-panel-media-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(17, 24, 32, .76), transparent 60%);
+}
+
+body .telecom-site .service-panel-media > span {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  color: #ffffff !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.4px;
+}
+
+body .telecom-site .service-panel-copy {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(34px, 6vw, 82px);
+}
+
+body .telecom-site .service-panel-copy h3 {
+  max-width: 12ch;
+  margin: 26px 0 22px;
+  font-size: clamp(42px, 4.6vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  white-space: pre-line;
+}
+
+body .telecom-site .service-panel-copy > p {
+  max-width: 530px;
+  color: var(--brand-muted) !important;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+body .telecom-site .service-panel-copy ul {
+  width: 100%;
+  display: grid;
+  gap: 0;
+  margin: 28px 0 34px;
+  padding: 0;
+}
+
+body .telecom-site .service-panel-copy li {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--brand-line);
+  color: var(--brand-ink) !important;
+  font-size: 12px;
+}
+
+body .telecom-site .service-panel-copy li > span {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--brand-red);
+  border-radius: 50%;
+  color: var(--brand-red) !important;
+  font-size: 10px;
+}
+
+body .telecom-site .service-panel-copy .solid-link {
+  min-height: 50px;
+  border-radius: 999px;
+  padding-inline: 22px;
+}
+
+@media (max-width: 900px) {
+  body .telecom-site .service-cards {
+    grid-template-columns: 1fr;
+  }
+
+  body .telecom-site .service-card {
+    min-height: 146px;
+  }
+
+  body .telecom-site .service-panel {
+    grid-template-columns: 1fr;
+  }
+
+  body .telecom-site .service-panel-media {
+    min-height: 430px;
+  }
+}
+
+@media (max-width: 700px) {
+  body .telecom-site .services-section {
+    padding-block: 68px;
+  }
+
+  body .telecom-site .service-cards {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 310px);
+    grid-template-columns: none;
+    gap: 10px;
+    margin: 34px -20px 0;
+    padding: 0 20px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  body .telecom-site .service-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  body .telecom-site .service-card {
+    min-height: 172px;
+    grid-template-columns: 28px 1fr 22px;
+    padding: 20px;
+    scroll-snap-align: start;
+  }
+
+  body .telecom-site .service-card-copy strong {
+    font-size: 21px;
+  }
+
+  body .telecom-site .service-detail {
+    margin-top: 12px;
+  }
+
+  body .telecom-site .service-panel-media {
+    min-height: 310px;
+  }
+
+  body .telecom-site .service-panel-media > span {
+    left: 20px;
+    bottom: 20px;
+  }
+
+  body .telecom-site .service-panel-copy {
+    padding: 28px 22px 30px;
+  }
+
+  body .telecom-site .service-panel-copy h3 {
+    margin-block: 20px 18px;
+    font-size: clamp(38px, 11vw, 50px);
+  }
+
+  body .telecom-site .service-panel-copy > p {
+    font-size: 13px;
+  }
+
+  body .telecom-site .service-panel-copy ul {
+    margin-block: 22px 28px;
+  }
+
+  body .telecom-site .service-panel-copy .solid-link {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+body .telecom-site .business-art {
+  border-color: var(--brand-line) !important;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(213, 32, 39, .12), transparent 60%),
+    linear-gradient(145deg, #f5f3ef, #e8e5df);
+}
+
+body .telecom-site .building {
+  border-color: #a9a79f !important;
+  background: #dedbd4 !important;
+}
+
+body .telecom-site .business-feature {
+  border-color: var(--brand-line) !important;
+}
+
+body .telecom-site .footer-callout {
+  background: #ebe8e2;
+}
+
+body .telecom-site .city-story,
+body .telecom-site .city-story * {
+  color: #ffffff !important;
+}
+
+/* Footer: clean editorial navigation */
+body .telecom-site .site-footer {
+  background: #f4f2ed !important;
+  color: #111820 !important;
+}
+
+body .telecom-site .site-footer,
+body .telecom-site .site-footer * {
+  color: #111820 !important;
+}
+
+body .telecom-site .footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(330px, .65fr);
+  gap: clamp(60px, 9vw, 130px);
+  padding-block: clamp(72px, 9vw, 112px);
+  border-bottom: 1px solid #d8d5ce;
+}
+
+body .telecom-site .footer-callout {
+  display: grid;
+  align-items: start;
+  justify-items: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body .telecom-site .footer-callout .section-kicker {
+  color: var(--brand-red) !important;
+}
+
+body .telecom-site .footer-callout h2 {
+  max-width: 14ch;
+  margin: 28px 0 34px;
+  color: #111820 !important;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 560;
+  line-height: 1.02;
+  letter-spacing: -.065em;
+}
+
+body .telecom-site .footer-callout h2 span {
+  color: #7f8b94 !important;
+}
+
+body .telecom-site .footer-callout > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 1px solid var(--brand-red) !important;
+  border-radius: 999px;
+  background: var(--brand-red) !important;
+  color: #ffffff !important;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+body .telecom-site .footer-callout > a:hover {
+  background: var(--brand-red-dark) !important;
+  transform: translateY(-2px);
+}
+
+body .telecom-site .footer-callout > a svg {
+  width: 16px;
+  color: #ffffff !important;
+}
+
+body .telecom-site .footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  padding-top: 38px;
+}
+
+body .telecom-site .footer-links > div {
+  display: grid;
+  align-content: start;
+  gap: 13px;
+}
+
+body .telecom-site .footer-links > div > span {
+  margin-bottom: 8px;
+  color: #7f8b94 !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.4px;
+}
+
+body .telecom-site .footer-links a,
+body .telecom-site .footer-links button {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #111820 !important;
+  font-size: 12px;
+  text-align: left;
+  transition: color 180ms ease;
+}
+
+body .telecom-site .footer-links a:hover,
+body .telecom-site .footer-links button:hover {
+  color: var(--brand-red) !important;
+}
+
+body .telecom-site .footer-bottom {
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  border: 0;
+  border-bottom: 1px solid #d8d5ce;
+}
+
+body .telecom-site .footer-bottom p {
+  justify-self: center;
+  color: #65717d !important;
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+body .telecom-site .footer-bottom > a:last-child {
+  justify-self: end;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #111820;
+  font-size: 10px;
+}
+
+body .telecom-site .footer-legal {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 0;
+  color: #65717d !important;
+  font-size: 9px;
+}
+
+@media (max-width: 900px) {
+  body .telecom-site .footer-main {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  body .telecom-site .footer-links {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  body .telecom-site .footer-main {
+    gap: 44px;
+    padding-block: 66px;
+  }
+
+  body .telecom-site .footer-callout h2 {
+    margin-block: 24px 30px;
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  body .telecom-site .footer-callout > a {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  body .telecom-site .footer-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  body .telecom-site .footer-bottom {
+    min-height: 0;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    padding-block: 34px;
+  }
+
+  body .telecom-site .footer-bottom p {
+    display: none;
+  }
+
+  body .telecom-site .footer-bottom > a:last-child {
+    justify-self: end;
+  }
+
+  body .telecom-site .footer-legal {
+    min-height: 90px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  body .telecom-site .footer-legal > span:last-child {
+    display: none;
+  }
+}
+
+/* Final section 02 override: immersive dark explorer */
+body .telecom-site .services-section {
+  width: 100%;
+  padding-inline: max(4%, calc((100% - 1240px) / 2));
+  background: #08111c !important;
+  color: #ffffff !important;
+}
+
+body .telecom-site .services-section .section-kicker,
+body .telecom-site .services-section .section-kicker span {
+  color: #e57a80 !important;
+}
+
+body .telecom-site .services-section .section-title-row h2 {
+  color: #ffffff !important;
+}
+
+body .telecom-site .services-section .section-title-row h2 span {
+  color: #7f91a3 !important;
+}
+
+body .telecom-site .services-section .section-title-row > p {
+  color: #9cabb9 !important;
+}
+
+body .telecom-site .service-explorer {
+  display: grid;
+  grid-template-columns: minmax(280px, .72fr) minmax(0, 1.28fr);
+  gap: 14px;
+  margin-top: 56px;
+}
+
+body .telecom-site .service-selector {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+body .telecom-site .service-card {
+  min-height: 146px;
+  display: grid;
+  grid-template-columns: 34px 1fr 24px;
+  grid-template-rows: auto;
+  align-items: start;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #263547 !important;
+  border-radius: 0;
+  background: #0d1824 !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  text-align: left;
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+body .telecom-site .service-card:hover {
+  transform: translateX(5px);
+  border-color: #4d6174 !important;
+}
+
+body .telecom-site .service-card.is-selected {
+  border-color: var(--brand-red) !important;
+  background: var(--brand-red) !important;
+}
+
+body .telecom-site .service-card-number {
+  grid-column: 1;
+  grid-row: 1;
+  color: #7890a5 !important;
+  font: 700 9px var(--mono);
+  letter-spacing: 1.2px;
+}
+
+body .telecom-site .service-card-copy {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  gap: 7px;
+}
+
+body .telecom-site .service-card-copy small {
+  color: #7890a5 !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.3px;
+}
+
+body .telecom-site .service-card-copy strong {
+  max-width: 16ch;
+  color: #ffffff !important;
+  font-size: clamp(19px, 1.7vw, 25px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+body .telecom-site .service-card-copy > span {
+  max-width: 28ch;
+  color: #9cabb9 !important;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+body .telecom-site .service-card-arrow {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  color: #f06a70 !important;
+}
+
+body .telecom-site .service-card.is-selected .service-card-number,
+body .telecom-site .service-card.is-selected .service-card-copy small,
+body .telecom-site .service-card.is-selected .service-card-copy > span,
+body .telecom-site .service-card.is-selected .service-card-arrow {
+  color: rgba(255, 255, 255, .76) !important;
+}
+
+body .telecom-site .service-detail {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #263547 !important;
+  border-radius: 0;
+  background: #0d1824 !important;
+  box-shadow: none !important;
+}
+
+body .telecom-site .service-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  grid-template-rows: 590px;
+  height: 590px;
+  min-height: 590px;
+  gap: 0;
+  padding: 0;
+  background: #0d1824 !important;
+}
+
+body .telecom-site .service-panel-media {
+  position: relative;
+  min-height: 590px;
+  overflow: hidden;
+  background: #172535;
+}
+
+body .telecom-site .service-panel-media img {
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body .telecom-site .service-panel-media:hover img {
+  transform: scale(1.035);
+}
+
+body .telecom-site .service-panel-media-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(3, 9, 16, .82), transparent 62%);
+}
+
+body .telecom-site .service-panel-media > span {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  color: #ffffff !important;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.4px;
+}
+
+body .telecom-site .service-panel-copy {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  height: 590px;
+  padding: clamp(32px, 3.2vw, 42px);
+  background: #0d1824 !important;
+}
+
+body .telecom-site .service-panel-copy .section-kicker {
+  color: #f06a70 !important;
+}
+
+body .telecom-site .service-panel-copy h3 {
+  max-width: 12ch;
+  margin: 22px 0 18px;
+  color: #ffffff !important;
+  font-size: clamp(38px, 3.2vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  white-space: pre-line;
+}
+
+body .telecom-site .service-panel-copy > p {
+  max-width: 480px;
+  color: #9cabb9 !important;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+body .telecom-site .service-panel-copy ul {
+  width: 100%;
+  display: grid;
+  gap: 0;
+  margin: 20px 0 24px;
+  padding: 0;
+}
+
+body .telecom-site .service-panel-copy li {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid #263547;
+  color: #d8e1e8 !important;
+  font-size: 11px;
+}
+
+body .telecom-site .service-panel-copy li > span {
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d52027;
+  border-radius: 50%;
+  color: #f06a70 !important;
+  font-size: 9px;
+}
+
+body .telecom-site .service-panel-copy .solid-link {
+  min-height: 48px;
+  border-radius: 999px;
+  padding-inline: 20px;
+}
+
+@media (max-width: 900px) {
+  body .telecom-site .service-explorer {
+    grid-template-columns: 1fr;
+  }
+
+  body .telecom-site .service-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body .telecom-site .service-card {
+    min-height: 148px;
+    grid-template-columns: 26px 1fr;
+    padding: 18px;
+  }
+
+  body .telecom-site .service-card-arrow {
+    display: none;
+  }
+
+  body .telecom-site .service-card-copy > span {
+    display: none;
+  }
+
+  body .telecom-site .service-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+  }
+}
+
+@media (max-width: 700px) {
+  body .telecom-site .services-section {
+    width: 100%;
+    padding-inline: 20px;
+  }
+
+  body .telecom-site .service-explorer {
+    gap: 10px;
+    margin-top: 34px;
+  }
+
+  body .telecom-site .service-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  body .telecom-site .service-card {
+    min-height: 86px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 13px 10px;
+  }
+
+  body .telecom-site .service-card:hover {
+    transform: none;
+  }
+
+  body .telecom-site .service-card-number {
+    font-size: 8px;
+  }
+
+  body .telecom-site .service-card-copy {
+    grid-column: 1;
+  }
+
+  body .telecom-site .service-card-copy small {
+    font-size: 7px;
+  }
+
+  body .telecom-site .service-card-copy strong {
+    display: none;
+  }
+
+  body .telecom-site .service-panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  body .telecom-site .service-panel-media {
+    min-height: 280px;
+  }
+
+  body .telecom-site .service-panel-media > span {
+    left: 18px;
+    bottom: 18px;
+  }
+
+  body .telecom-site .service-panel-copy {
+    height: auto;
+    padding: 28px 22px 30px;
+  }
+
+  body .telecom-site .service-panel-copy h3 {
+    margin-block: 20px 18px;
+    font-size: clamp(38px, 11vw, 50px);
+  }
+
+  body .telecom-site .service-panel-copy > p {
+    font-size: 12px;
+  }
+
+  body .telecom-site .service-panel-copy ul {
+    margin-block: 22px 26px;
+  }
+
+  body .telecom-site .service-panel-copy .solid-link {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+body .telecom-site .chat-widget,
+body .telecom-site .chat-widget *,
+body .telecom-site .lead-modal,
+body .telecom-site .lead-modal * {
+  color: #ffffff !important;
+}
+
+body .telecom-site .chat-message-user,
+body .telecom-site .chat-message-user * {
+  color: #ffffff !important;
+  background: var(--brand-red) !important;
+}
+
+@media (max-width: 700px) {
+  body .telecom-site .site-nav {
+    background: rgba(255, 255, 255, .97) !important;
+  }
+
+  body .telecom-site .service-card,
+  body .telecom-site .finder-options button {
+    box-shadow: 0 10px 28px rgba(17, 24, 32, .05);
+  }
+
+  body .telecom-site .offer-visual {
+    height: 176px;
+    margin-top: 20px;
+  }
+
+  body .telecom-site .offer-visual-orbit-one {
+    width: 150px;
+  }
+
+  body .telecom-site .offer-visual-orbit {
+    width: 112px;
+  }
+
+  body .telecom-site .offer-visual-orbit-two {
+    width: 70px;
+  }
+
+  body .telecom-site .offer-logo-strip {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

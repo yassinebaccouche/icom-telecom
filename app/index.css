@@ -32,12 +32,25 @@
 
 :root {
   --muted: #68778c;
-  --blue: #65c9ff;
+  --blue: #d52027;
   --mono: "Space Mono", monospace;
 }
 .experience {
   position: relative;
   background: #03060d;
+}
+body .story-stage,
+body .story-stage *,
+body .story-dialog,
+body .story-dialog * {
+  color: #ffffff !important;
+}
+body .story-stage input::placeholder,
+body .story-stage textarea::placeholder,
+body .story-dialog input::placeholder,
+body .story-dialog textarea::placeholder {
+  color: #ffffff !important;
+  opacity: 0.72;
 }
 .scroll-space {
   height: 1100vh;
@@ -96,23 +109,11 @@
   color: #8b9db2;
 }
 .logo-mark {
-  display: grid;
-  grid-template-columns: repeat(2, 7px);
-  gap: 3px;
-  transform: rotate(45deg);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
   margin-right: 3px;
-}
-.logo-mark i {
-  width: 7px;
-  height: 7px;
-  background: #89dcff;
-  box-shadow: 0 0 10px #45a9ff35;
-}
-.logo-mark i:nth-child(2) {
-  background: #3883bd;
-}
-.logo-mark i:nth-child(3) {
-  background: #c9f2ff;
 }
 .header nav {
   display: flex;
@@ -154,12 +155,12 @@
     background 0.2s;
 }
 .about-button:hover {
-  border-color: #61c8ff;
-  background: #439fff10;
+  border-color: #d52027;
+  background: #d520271a;
 }
 .about-button svg {
   width: 14px;
-  color: #9dcff1;
+  color: #e03138;
 }
 .top-meta {
   position: absolute;
@@ -630,6 +631,10 @@ h1 {
   }
   .wordmark {
     font-size: 23px;
+  }
+  .logo-mark {
+    width: 38px;
+    height: 38px;
   }
   .header nav {
     display: none;
@@ -1192,6 +1197,10 @@ svg {
   }
   .wordmark {
     font-size: 20px;
+  }
+  .logo-mark {
+    width: 34px;
+    height: 34px;
   }
   .about-button {
     min-height: 44px;

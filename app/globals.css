@@ -48,7 +48,7 @@ body {
 }
 
 .cookie-kicker {
-  color: #79bfe8;
+  color: #e03138;
   font: 700 10px "Courier New", monospace;
   letter-spacing: 1.8px;
 }
@@ -85,7 +85,7 @@ body {
 .cookie-actions button {
   min-height: 48px;
   padding: 13px 18px;
-  border: 1px solid #365773;
+  border: 1px solid #6a2d32;
   font-weight: 650;
 }
 
@@ -95,9 +95,9 @@ body {
 }
 
 .cookie-accept {
-  color: #07101a;
-  background: #91d7ff;
-  border-color: #91d7ff !important;
+  color: #ffffff;
+  background: #d52027;
+  border-color: #d52027 !important;
 }
 
 .cookie-panel small {
@@ -116,7 +116,7 @@ body {
 
 .cookie-language {
   display: flex;
-  border: 1px solid #31516a;
+  border: 1px solid #6a2d32;
 }
 
 .cookie-language button {
@@ -132,8 +132,8 @@ body {
 }
 
 .cookie-language button.active {
-  color: #07101a;
-  background: #91d7ff;
+  color: #ffffff;
+  background: #d52027;
 }
 
 @media (max-width: 600px) {

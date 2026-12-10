@@ -50,11 +50,14 @@ export default function CookieConsent() {
   const text = copy[language]
 
   useEffect(() => {
-    if (!readConsent()) {
-      setOpen(true)
-      document.body.style.overflow = 'hidden'
-    }
+    const timeout = window.setTimeout(() => {
+      if (!readConsent()) {
+        setOpen(true)
+        document.body.style.overflow = 'hidden'
+      }
+    }, 0)
     return () => {
+      window.clearTimeout(timeout)
       document.body.style.overflow = ''
     }
   }, [])
@@ -64,6 +67,7 @@ export default function CookieConsent() {
     document.documentElement.lang = language
     document.body.style.overflow = ''
     setOpen(false)
+    window.dispatchEvent(new CustomEvent('icom-analytics-consent', { detail: value }))
   }
 
   function acceptEssential() {

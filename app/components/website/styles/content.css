@@ -7,6 +7,11 @@
   color: #edf2f8;
   transition: background-color 900ms cubic-bezier(.22, 1, .36, 1), color 900ms ease;
 }
+.telecom-site {
+  --brand-red: #d52027;
+  --brand-red-light: #e03138;
+  --brand-charcoal: #111820;
+}
 .telecom-site svg { width: 20px; height: 20px; flex-shrink: 0; }
 .telecom-site h2 {
   font-size: clamp(38px, 4.6vw, 74px);
@@ -21,7 +26,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #80a3c5;
+  color: #b94a4f;
   font: 8px var(--mono);
   letter-spacing: 1.6px;
 }
@@ -32,7 +37,7 @@
   gap: 35px;
   margin-top: 26px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #3a556f;
+  border-bottom: 1px solid #a43a40;
   color: #c4deef;
   font-size: 11px;
 }
@@ -70,7 +75,7 @@
   font: 8px var(--mono);
   letter-spacing: 1.1px;
 }
-.principles-strip i { width: 3px; height: 3px; background: #7dcaee; }
+.principles-strip i { width: 3px; height: 3px; background: var(--brand-red-light); }
 
 @media (max-width: 700px) {
   .site-container { width: calc(100% - 40px); }
@@ -131,9 +136,9 @@
   justify-content: center;
   gap: 11px;
   padding: 0 18px;
-  border: 1px solid #72b8dc;
+  border: 1px solid var(--brand-red);
   border-radius: 999px;
-  background: #18354b;
+  background: #401619;
   color: #ffffff;
   box-shadow: 0 14px 38px rgba(3, 12, 22, 0.38);
   font: 700 9px var(--mono);
@@ -142,7 +147,7 @@
 }
 .chat-launcher:hover {
   transform: translateY(-3px);
-  background: #23536f;
+  background: #5b2025;
   box-shadow: 0 18px 44px rgba(3, 12, 22, 0.48);
 }
 .chat-launcher.is-open {
@@ -161,7 +166,7 @@
 .chat-launcher-icon i {
   width: 3px;
   border-radius: 3px;
-  background: #a8dcf7;
+  background: #f59aa0;
   animation: chat-bars 1.4s ease-in-out infinite;
 }
 .chat-launcher-icon i:nth-child(1) { height: 8px; }
@@ -276,13 +281,13 @@
 }
 .chat-questions button:hover {
   transform: translateX(-3px);
-  border-color: #72b8dc;
-  background: #162638;
+  border-color: var(--brand-red-light);
+  background: #351216;
 }
 .chat-questions button svg {
   width: 14px;
   height: 14px;
-  color: #91d7ff;
+  color: #f27b82;
 }
 
 @keyframes chat-open {
@@ -347,13 +352,13 @@
   background: #152638;
 }
 .nav-quote {
-  border-color: #91d7ff;
-  background: #91d7ff;
+  border-color: var(--brand-red);
+  background: var(--brand-red);
   color: #08131d;
   font-weight: 700;
 }
 .nav-quote:hover {
-  background: #b8e6ff;
+  background: #e03138;
   color: #08131d;
 }
 
@@ -409,6 +414,10 @@
   gap: 16px;
   margin-top: 28px;
 }
+
+.callback-schedule {
+  grid-template-columns: 1fr;
+}
 .lead-form label {
   display: grid;
   gap: 8px;
@@ -427,6 +436,41 @@
   font-size: 13px;
   outline: none;
 }
+
+.callback-options {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #31516a;
+}
+
+.callback-options legend {
+  padding-inline: 6px;
+  color: #dceaf4;
+  font-size: 11px;
+}
+
+.callback-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b8c8d5;
+  font-size: 12px;
+}
+
+.callback-options input {
+  width: 16px;
+  height: 16px;
+  accent-color: #d52027;
+}
+
+.callback-schedule {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
 .lead-form input,
 .lead-form select {
   height: 48px;
@@ -440,8 +484,8 @@
 .lead-form input:focus,
 .lead-form select:focus,
 .lead-form textarea:focus {
-  border-color: #91d7ff;
-  box-shadow: 0 0 0 3px rgba(145, 215, 255, .08);
+  border-color: var(--brand-red-light);
+  box-shadow: 0 0 0 3px rgba(213, 32, 39, .12);
 }
 .lead-message,
 .lead-submit {
@@ -450,7 +494,7 @@
 .lead-submit {
   min-height: 50px;
   border-radius: 6px;
-  background: #91d7ff;
+  background: var(--brand-red);
   color: #08131d;
   font-weight: 750;
 }
@@ -485,16 +529,31 @@
   .nav-partner { display: none; }
 }
 @media (max-width: 700px) {
+  .site-nav {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding-block: 12px;
+  }
   .site-nav-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
+    margin-left: 0;
+  }
+  .nav-partner,
+  .nav-quote {
+    width: 100%;
+    min-height: 42px;
+    display: inline-flex;
+    padding-inline: 8px;
+    font-size: 9px;
   }
   .nav-quote {
-    min-height: 38px;
-    padding-inline: 10px;
-    font-size: 0;
+    min-height: 42px;
   }
   .nav-quote svg {
-    width: 16px;
+    width: 14px;
   }
   .lead-modal {
     width: calc(100% - 20px);
