@@ -10,12 +10,12 @@ export default function Business({ sectionRef, light, reveal, choose }: Props) {
       <div className="site-container">
         <div className="business-help" data-reveal>
           <div>
-            <span className="section-kicker">05 / BESOIN D’AIDE POUR CHOISIR ?</span>
-            <h2>Votre conseiller vous aide<br />à trouver la bonne offre.</h2>
-            <p>Expliquez-nous votre activité, vos équipes et vos usages. Nous vous orientons vers la solution la plus adaptée, avec une option de marque blanche pour les partenaires.</p>
+            <span className="section-kicker">05 / MARQUE BLANCHE</span>
+            <h2>Votre marque.<br /><span>Notre savoir-faire.</span></h2>
+            <p>Distribuez nos services télécoms sous votre propre identité grâce à notre offre de marque blanche, avec l’infrastructure et le support Icom Telecom.</p>
           </div>
           <div className="business-help-actions">
-            <button type="button" onClick={choose}>Trouver ma solution <Arrow diagonal /></button>
+            <button type="button" className="white-label-cta" onClick={choose}>Découvrir la marque blanche <Arrow diagonal /></button>
             <a href="tel:+33123456789"><span>APPEL GRATUIT</span><strong>+33 1 23 45 67 89</strong><small>Du lundi au vendredi</small></a>
           </div>
         </div>

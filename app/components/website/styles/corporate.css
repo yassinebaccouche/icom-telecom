@@ -758,6 +758,10 @@ body .telecom-site .business-help h2 {
   letter-spacing: -.06em;
 }
 
+body .telecom-site .business-help h2 span {
+  color: rgba(255, 255, 255, .72) !important;
+}
+
 body .telecom-site .business-help p {
   max-width: 590px;
   font-size: 12px;
@@ -784,6 +788,20 @@ body .telecom-site .business-help-actions a {
   color: var(--brand-red) !important;
   font-size: 11px;
   font-weight: 700;
+}
+
+body .telecom-site .business-help-actions .white-label-cta {
+  min-height: 64px;
+  padding-inline: 22px;
+  background: #ffffff;
+  color: var(--brand-red) !important;
+  font-size: 12px;
+  box-shadow: 0 14px 34px rgba(92, 8, 13, .18);
+}
+
+body .telecom-site .business-help-actions .white-label-cta:hover {
+  transform: translateY(-2px);
+  background: #fff8f8;
 }
 
 body .telecom-site .business-help-actions a {
