@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
-import type { Service } from "./data";
 import Nav from "./Nav";
 import Intro from "./Intro";
 import Services from "./Services";
@@ -19,7 +18,6 @@ import "./styles/corporate.css";
 
 export default function WebsitePage({ onReplay }: { onReplay: () => void }) {
   const router = useRouter();
-  const [selected, setSelected] = useState<Service>("Mobile");
   const businessSection = useRef<HTMLElement>(null);
   const [businessLight, setBusinessLight] = useState(false);
   const [businessReveal, setBusinessReveal] = useState(0);
@@ -61,7 +59,7 @@ export default function WebsitePage({ onReplay }: { onReplay: () => void }) {
 
   return (
     <div className={`telecom-site${businessLight ? " is-light" : ""}`} id="connectivity" style={{ "--light-radius": `${businessReveal * 150}%` } as CSSProperties}>
-      <Nav openLead={setLeadMode} /><Intro /><Services selected={selected} setSelected={setSelected} openLead={setLeadMode} /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={choose} /><FinderSupport /><Footer onReplay={onReplay} />
+      <Nav openLead={setLeadMode} /><Intro /><Services openLead={setLeadMode} /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={choose} /><FinderSupport /><Footer onReplay={onReplay} />
       <LeadModal mode={leadMode} onClose={() => setLeadMode(null)} />
     </div>
   );

@@ -10,6 +10,7 @@ export default function Nav({ openLead }: { openLead: (mode: LeadMode) => void }
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const contactAutoShown = useRef(false);
+  const lastScrollY = useRef(0);
   const closeMenu = () => setMenuOpen(false);
   const openContact = () => {
     contactAutoShown.current = true;
@@ -24,7 +25,13 @@ export default function Nav({ openLead }: { openLead: (mode: LeadMode) => void }
   useEffect(() => {
     const showOnScroll = () => {
       const connectivityTop = document.getElementById("connectivity")?.offsetTop ?? Infinity;
-      if (!contactAutoShown.current && window.scrollY >= connectivityTop) {
+      const scrollingDown = window.scrollY > lastScrollY.current;
+      lastScrollY.current = window.scrollY;
+      if (
+        scrollingDown &&
+        !contactAutoShown.current &&
+        window.scrollY >= connectivityTop
+      ) {
         contactAutoShown.current = true;
         setContactOpen(true);
       }
@@ -48,11 +55,11 @@ export default function Nav({ openLead }: { openLead: (mode: LeadMode) => void }
             <span className="contact-menu-icon">↗</span>
             <span>Me faire rappeler</span>
           </button>
-          <Link href="/contact" data-analytics="write_open" onClick={() => setContactOpen(false)}>
+          <Link className="contact-menu-write" href="/contact" data-analytics="write_open" onClick={() => setContactOpen(false)}>
             <span className="contact-menu-icon">✉</span>
             <span>Nous écrire</span>
           </Link>
-          <a href="tel:+33123456789">
+          <a className="contact-menu-phone-link" href="tel:+33123456789">
             <span className="contact-menu-phone">+33 1 23 45 67 89</span>
             <small>Service & appel gratuits</small>
           </a>

@@ -97,7 +97,8 @@ export default function App() {
 	const [sound, setSound] = useState(false);
 	const audio = useRef<AudioContext | null>(null);
 	const cinematic = useRef<HTMLDivElement>(null);
-		const dialog = useRef<HTMLDialogElement>(null);
+	const dialog = useRef<HTMLDialogElement>(null);
+	const hasScrolled = useRef(false);
 	const chapter = Math.min(
 		chapters.length - 1,
 		Math.floor(progress * chapters.length),
@@ -123,6 +124,7 @@ export default function App() {
 	useEffect(() => {
 		let frame = 0;
 		const update = () => {
+			if (window.scrollY > 0) hasScrolled.current = true;
 			cancelAnimationFrame(frame);
 			frame = requestAnimationFrame(() =>
 				setProgress(
@@ -150,6 +152,21 @@ export default function App() {
 			window.removeEventListener("resize", update);
 			audio.current?.close();
 		};
+	}, []);
+
+	useEffect(() => {
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+		const interval = window.setInterval(() => {
+			if (hasScrolled.current || window.scrollY > 0) return;
+			setProgress((current) => {
+				const currentChapter = Math.floor(current * chapters.length);
+				const nextChapter = (currentChapter + 1) % chapters.length;
+				return nextChapter / chapters.length;
+			});
+		}, 6000);
+
+		return () => window.clearInterval(interval);
 	}, []);
 
 	useEffect(() => {

@@ -70,6 +70,11 @@ body .telecom-site .site-utility span {
 }
 
 body .telecom-site .contact-menu {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  right: 0;
+  z-index: 5;
   min-height: 76px;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 48px;
@@ -78,6 +83,12 @@ body .telecom-site .contact-menu {
   border-bottom: 1px solid #d8d5ce;
   background: #ffffff;
   box-shadow: 0 18px 45px rgba(17, 24, 32, .12);
+  animation: contact-slide-down 260ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes contact-slide-down {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 body .telecom-site .contact-menu > button,
@@ -395,6 +406,16 @@ body .telecom-site .solution-card {
 body .telecom-site .solution-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 18px 45px rgba(17, 24, 32, .09);
+}
+
+body .telecom-site .solution-card.is-selected {
+  border-color: var(--brand-red) !important;
+  box-shadow: 0 14px 38px rgba(213, 32, 39, .11);
+}
+
+body .telecom-site .solution-card.is-selected .solution-media > span {
+  background: var(--brand-red);
+  color: #ffffff !important;
 }
 
 body .telecom-site .solution-media {
@@ -1033,6 +1054,7 @@ body .telecom-site .footer-legal {
   }
 
   body .telecom-site .contact-menu {
+    top: 0;
     min-height: 0;
     grid-template-columns: 1fr 1fr 48px;
   }
@@ -1044,7 +1066,12 @@ body .telecom-site .footer-legal {
     font-size: 10px;
   }
 
-  body .telecom-site .contact-menu > a {
+  body .telecom-site .contact-menu-write {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body .telecom-site .contact-menu-phone-link {
     grid-column: 1 / -1;
     grid-row: 2;
     border-top: 1px solid #d8d5ce;

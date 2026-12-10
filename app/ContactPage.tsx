@@ -30,6 +30,7 @@ const solutions = [
   "Réseaux d’entreprise",
   "Cybersécurité",
   "Cloud & infrastructure",
+  "Marque blanche",
 ]
 
 export default function ContactPage() {
@@ -186,6 +187,7 @@ export default function ContactPage() {
                         <option>Revendeur télécom</option>
                         <option>Partenaire technologique</option>
                         <option>Partenaire commercial</option>
+                        <option>Marque blanche / White label</option>
                         <option>Autre partenariat</option>
                       </select>
                     </label>

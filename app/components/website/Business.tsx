@@ -12,7 +12,7 @@ export default function Business({ sectionRef, light, reveal, choose }: Props) {
           <div>
             <span className="section-kicker">05 / BESOIN D’AIDE POUR CHOISIR ?</span>
             <h2>Votre conseiller vous aide<br />à trouver la bonne offre.</h2>
-            <p>Expliquez-nous votre activité, vos équipes et vos usages. Nous vous orientons vers la solution la plus adaptée.</p>
+            <p>Expliquez-nous votre activité, vos équipes et vos usages. Nous vous orientons vers la solution la plus adaptée, avec une option de marque blanche pour les partenaires.</p>
           </div>
           <div className="business-help-actions">
             <button type="button" onClick={choose}>Trouver ma solution <Arrow diagonal /></button>
