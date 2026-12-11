@@ -2531,6 +2531,11 @@ body .phone-product-card * {
   color: #ffffff !important;
 }
 
+body .phone-product-card .phone-product-copy,
+body .phone-product-card .phone-product-copy * {
+  color: #ffffff !important;
+}
+
 .phone-product-image {
   position: relative;
   height: 280px;

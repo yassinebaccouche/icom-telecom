@@ -172,6 +172,40 @@ body {
   border-color: #111820 !important;
 }
 
+/* Dark surfaces use white text by default. */
+.mobile-page-heading > article,
+.phone-product-card,
+.mobile-plan-grid article,
+.bundle-offers article,
+.box-support-grid article,
+.box-reviews-grid article,
+.secure-client-card,
+.secure-pack-card {
+  color: #ffffff;
+}
+
+.mobile-page-heading > article *,
+.phone-product-card *,
+.mobile-plan-grid article *,
+.bundle-offers article *,
+.box-support-grid article *,
+.box-reviews-grid article *,
+.secure-client-card *,
+.secure-pack-card * {
+  color: inherit;
+}
+
+.mobile-page-heading > article a,
+.phone-product-card a,
+.mobile-plan-grid article a,
+.bundle-offers article a,
+.box-support-grid article a,
+.box-reviews-grid article a,
+.secure-client-card a,
+.secure-pack-card a {
+  color: #ffffff;
+}
+
 @media (max-width: 600px) {
   .cookie-gate {
     align-items: end;

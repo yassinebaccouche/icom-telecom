@@ -86,6 +86,16 @@ body .telecom-site .contact-menu {
   animation: contact-slide-down 260ms cubic-bezier(.22, 1, .36, 1);
 }
 
+body .telecom-site .mobile-contact-strip {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  body .telecom-site .contact-menu {
+    display: none;
+  }
+}
+
 @keyframes contact-slide-down {
   from { opacity: 0; transform: translateY(-18px); }
   to { opacity: 1; transform: translateY(0); }
@@ -169,6 +179,7 @@ body .telecom-site .site-links {
   display: flex;
   align-items: center;
   gap: clamp(18px, 2vw, 30px);
+  margin-inline: auto;
   margin: 0 auto;
   color: #111820 !important;
   font-size: 11px;
@@ -1179,6 +1190,36 @@ body .telecom-site .consumer-offer-copy a {
     min-height: 68px;
   }
 
+  body .telecom-site .mobile-offers-list {
+    display: grid;
+    border-top: 1px solid #d8d5ce;
+  }
+
+  body .telecom-site .mobile-offers-list > span {
+    padding: 16px 0 8px;
+    color: #65717d !important;
+    font: 800 9px var(--mono);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  body .telecom-site .mobile-offers-list a {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #d8d5ce;
+    color: #111820 !important;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  body .telecom-site .mobile-offers-list a i {
+    color: #d52027 !important;
+    font-size: 20px;
+    font-style: normal;
+  }
+
   body .telecom-site .consumer-category-bar,
   body .telecom-site .consumer-mega-menu {
     display: none;
@@ -1628,6 +1669,14 @@ body .telecom-site .consumer-offer-copy a {
 }
 
 @media (min-width: 901px) {
+  body .telecom-site .mobile-offers-list,
+  body .telecom-site .mobile-contact-strip,
+  body .telecom-site .mobile-drawer-categories,
+  body .telecom-site .mobile-drawer-category,
+  body .telecom-site .mobile-drawer-submenu {
+    display: none !important;
+  }
+
   body .telecom-site .site-nav {
     position: sticky;
     display: block;
