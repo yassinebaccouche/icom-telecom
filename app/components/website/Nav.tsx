@@ -84,6 +84,34 @@ export default function Nav() {
             <Link href="/#business" onClick={closeMenu}>Pourquoi Icom</Link>
             <Link href="/#support" onClick={closeMenu}>Assistance</Link>
           </div>
+          <div className="mobile-offers-list" aria-label="Nos offres">
+            <span>Nos offres</span>
+            {[
+              ["Box Internet", "/sections/box-internet"],
+              ["Forfaits mobile", "/sections/forfait-mobile-5g"],
+              ["Téléphones", "/sections/tous-les-telephones"],
+              ["Box + Mobile", "/sections/box-mobile"],
+              ["Maison Sécurisée", "/sections/maison-securisee"],
+            ].map(([label, href]) => (
+              <Link key={label} href={href} onClick={closeMenu}>
+                {label}<i>›</i>
+              </Link>
+            ))}
+          </div>
+          <div className="mobile-contact-strip">
+            <Link href="/callback" onClick={closeMenu}>
+              <span>↗</span>
+              Me faire rappeler
+            </Link>
+            <Link href="/contact" onClick={closeMenu}>
+              <span>✉</span>
+              Nous écrire
+            </Link>
+            <a href="tel:+33123456789">
+              <strong>+33 1 23 45 67 89</strong>
+              <small>Appel gratuit</small>
+            </a>
+          </div>
           <div className="site-nav-actions">
             <Link className="nav-partner" href="/contact" onClick={closeMenu}>Devenir partenaire</Link>
             <button type="button" className="nav-quote" data-analytics="contact_open" onClick={openContact}>Nous contacter <Arrow diagonal /></button>
