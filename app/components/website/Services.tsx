@@ -1,9 +1,7 @@
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Arrow } from "./ui";
-import type { LeadMode } from "./LeadModal";
-
-interface Props { openLead: (mode: LeadMode) => void }
 
 const solutionCards = [
   {
@@ -78,7 +76,7 @@ const solutionCards = [
   },
 ];
 
-export default function Services({ openLead }: Props) {
+export default function Services() {
   const [selectedSolution, setSelectedSolution] = useState(0);
   const detail = solutionCards[selectedSolution];
 
@@ -127,7 +125,7 @@ export default function Services({ openLead }: Props) {
             <h3 id="solution-detail-title">{detail.detailTitle}</h3>
             <p>{detail.detailText}</p>
             <ul>{detail.items.map((feature) => <li key={feature}><span>✓</span>{feature}</li>)}</ul>
-            <button className="solid-link" data-analytics="quote_open" data-analytics-label={detail.title} onClick={() => openLead("quote")}>Demander un devis <Arrow /></button>
+            <Link className="solid-link" href="/contact" data-analytics="quote_open" data-analytics-label={detail.title}>Demander un devis <Arrow /></Link>
           </div>
         </div>
       </div>

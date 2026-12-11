@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Arrow } from "./ui";
-import type { LeadMode } from "./LeadModal";
 
-export default function Nav({ openLead }: { openLead: (mode: LeadMode) => void }) {
+export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const contactAutoShown = useRef(false);
@@ -17,11 +16,6 @@ export default function Nav({ openLead }: { openLead: (mode: LeadMode) => void }
     setContactOpen(true);
     closeMenu();
   };
-  const openContactMode = (mode: "callback") => {
-    setContactOpen(false);
-    openLead(mode);
-  };
-
   useEffect(() => {
     const showOnScroll = () => {
       const connectivityTop = document.getElementById("connectivity")?.offsetTop ?? Infinity;
@@ -51,10 +45,10 @@ export default function Nav({ openLead }: { openLead: (mode: LeadMode) => void }
       </div>
       {contactOpen && (
         <div className="contact-menu" role="dialog" aria-label="Nous contacter">
-          <button type="button" data-analytics="callback_open" onClick={() => openContactMode("callback")}>
+          <Link href="/contact" data-analytics="callback_open" onClick={() => setContactOpen(false)}>
             <span className="contact-menu-icon">↗</span>
             <span>Me faire rappeler</span>
-          </button>
+          </Link>
           <Link className="contact-menu-write" href="/contact" data-analytics="write_open" onClick={() => setContactOpen(false)}>
             <span className="contact-menu-icon">✉</span>
             <span>Nous écrire</span>
@@ -79,7 +73,7 @@ export default function Nav({ openLead }: { openLead: (mode: LeadMode) => void }
             <a href="#support" onClick={closeMenu}>Assistance</a>
           </div>
           <div className="site-nav-actions">
-            <button type="button" className="nav-partner" onClick={() => { closeMenu(); openLead("partner"); }}>Devenir partenaire</button>
+            <Link className="nav-partner" href="/contact" onClick={closeMenu}>Devenir partenaire</Link>
             <button type="button" className="nav-quote" data-analytics="contact_open" onClick={openContact}>Nous contacter <Arrow diagonal /></button>
           </div>
         </div>

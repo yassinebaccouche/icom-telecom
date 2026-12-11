@@ -278,9 +278,7 @@ body .telecom-site .finder-options button.is-picked *,
 body .telecom-site .nav-quote,
 body .telecom-site .nav-quote *,
 body .telecom-site .solid-link,
-body .telecom-site .solid-link *,
-body .telecom-site .lead-submit,
-body .telecom-site .lead-submit * {
+body .telecom-site .solid-link * {
   color: #ffffff !important;
 }
 
@@ -297,15 +295,13 @@ body .telecom-site .service-tabs button[aria-selected="true"] {
 }
 
 body .telecom-site .nav-quote,
-body .telecom-site .solid-link,
-body .telecom-site .lead-submit {
+body .telecom-site .solid-link {
   border-color: var(--brand-red) !important;
   background: var(--brand-red) !important;
 }
 
 body .telecom-site .nav-quote:hover,
-body .telecom-site .solid-link:hover,
-body .telecom-site .lead-submit:hover {
+body .telecom-site .solid-link:hover {
   background: var(--brand-red-dark) !important;
 }
 
@@ -2231,9 +2227,7 @@ body .telecom-site .service-panel-copy .solid-link {
 }
 
 body .telecom-site .chat-widget,
-body .telecom-site .chat-widget *,
-body .telecom-site .lead-modal,
-body .telecom-site .lead-modal * {
+body .telecom-site .chat-widget * {
   color: #ffffff !important;
 }
 
