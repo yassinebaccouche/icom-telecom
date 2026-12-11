@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { clearAnalyticsEvents } from './analytics'
 
 const CONSENT_COOKIE = 'nodal_cookie_consent'
 
@@ -15,7 +16,7 @@ const copy = {
     essentialDetail: 'préférence de consentement',
     optionalLabel: 'Facultatifs',
     optionalDetail: 'langue, appareil, position approximative',
-    essentialOnly: 'Essentiels uniquement',
+    reject: 'Refuser les cookies',
     accept: 'Accepter & entrer',
     location: 'La position n’est demandée qu’après l’autorisation de votre navigateur.',
   },
@@ -27,7 +28,7 @@ const copy = {
     essentialDetail: 'consent preference',
     optionalLabel: 'Optional',
     optionalDetail: 'locale, device details, approximate location',
-    essentialOnly: 'Essential only',
+    reject: 'Reject cookies',
     accept: 'Accept & enter',
     location: 'Location is never requested until your browser asks for permission.',
   },
@@ -70,8 +71,9 @@ export default function CookieConsent() {
     window.dispatchEvent(new CustomEvent('icom-analytics-consent', { detail: value }))
   }
 
-  function acceptEssential() {
+  function rejectCookies() {
     localStorage.removeItem('nodal_optional_data')
+    clearAnalyticsEvents()
     closeConsent('essential')
   }
 
@@ -136,7 +138,7 @@ export default function CookieConsent() {
           <span><b>{text.optionalLabel}:</b> {text.optionalDetail}</span>
         </div>
         <div className="cookie-actions">
-          <button type="button" className="cookie-essential" onClick={acceptEssential}>{text.essentialOnly}</button>
+          <button type="button" className="cookie-essential" onClick={rejectCookies}>{text.reject}</button>
           <button type="button" className="cookie-accept" onClick={acceptAll}>{text.accept}</button>
         </div>
         <small>{text.location}</small>
