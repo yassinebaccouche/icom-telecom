@@ -2666,6 +2666,15 @@ body .phone-product-card .phone-product-copy * {
   color: #ffffff;
 }
 
+.mobile-page-heading > article span,
+.mobile-page-heading > article h2,
+.mobile-page-heading > article strong,
+.mobile-page-heading > article small,
+.mobile-page-heading > article p,
+.mobile-page-heading > article a {
+  color: #ffffff !important;
+}
+
 .mobile-page-heading > article > span {
   width: fit-content;
   margin-bottom: 14px;
