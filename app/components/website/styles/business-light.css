@@ -1725,29 +1725,52 @@ body .telecom-site .footer-callout h2 span {
   color: #7f8b94 !important;
 }
 
-body .telecom-site .footer-callout > a {
+body .telecom-site .footer-callout > p {
+  max-width: 52ch;
+  margin: -12px 0 30px;
+  color: #65717d !important;
+  line-height: 1.7;
+}
+
+body .telecom-site .footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body .telecom-site .footer-actions a {
   display: inline-flex;
   align-items: center;
-  gap: 24px;
+  gap: 14px;
   min-height: 52px;
   padding: 0 22px;
-  border: 1px solid var(--brand-red) !important;
+  border: 1px solid #bfc6cb !important;
   border-radius: 999px;
-  background: var(--brand-red) !important;
-  color: #ffffff !important;
+  background: transparent !important;
+  color: #111820 !important;
   font-size: 11px;
   font-weight: 700;
   transition: background 180ms ease, transform 180ms ease;
 }
 
-body .telecom-site .footer-callout > a:hover {
-  background: var(--brand-red-dark) !important;
+body .telecom-site .footer-actions a:hover {
+  border-color: #111820 !important;
   transform: translateY(-2px);
 }
 
-body .telecom-site .footer-callout > a svg {
-  width: 16px;
+body .telecom-site .footer-actions .footer-primary-cta {
+  border-color: var(--brand-red) !important;
+  background: var(--brand-red) !important;
   color: #ffffff !important;
+}
+
+body .telecom-site .footer-actions .footer-primary-cta:hover {
+  background: var(--brand-red-dark) !important;
+}
+
+body .telecom-site .footer-actions a svg {
+  width: 16px;
+  color: currentColor !important;
 }
 
 body .telecom-site .footer-links {
@@ -1823,6 +1846,40 @@ body .telecom-site .footer-legal {
   font-size: 9px;
 }
 
+body .telecom-site .support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+body .telecom-site .support-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid #bcc7cf;
+  border-radius: 999px;
+  color: #111820 !important;
+  font-size: 10px;
+  font-weight: 700;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+body .telecom-site .support-actions a:first-child {
+  border-color: var(--brand-red);
+  background: var(--brand-red);
+  color: #ffffff !important;
+}
+
+body .telecom-site .support-actions a:hover {
+  border-color: #111820;
+  background: #111820;
+  color: #ffffff !important;
+}
+
 @media (max-width: 900px) {
   body .telecom-site .footer-main {
     grid-template-columns: 1fr;
@@ -1845,7 +1902,11 @@ body .telecom-site .footer-legal {
     font-size: clamp(38px, 11vw, 52px);
   }
 
-  body .telecom-site .footer-callout > a {
+  body .telecom-site .footer-actions {
+    width: 100%;
+  }
+
+  body .telecom-site .footer-actions a {
     width: 100%;
     justify-content: space-between;
   }

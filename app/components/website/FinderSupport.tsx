@@ -7,6 +7,10 @@ export default function FinderSupport() {
           <span className="section-kicker">06 / DES QUESTIONS PERTINENTES</span>
           <h2>Bonnes questions.<br /><span>Réponses claires.</span></h2>
           <p>Parce qu&apos;une meilleure connexion<br />commence par la compréhension.</p>
+          <div className="support-actions">
+            <a href="/contact">Parler à un conseiller <span>↗</span></a>
+            <a href="tel:+33123456789">Appeler maintenant <span>↗</span></a>
+          </div>
         </div>
         <div className="faq-list" data-reveal="right">
           {faqs.map(([question, answer], index) => (

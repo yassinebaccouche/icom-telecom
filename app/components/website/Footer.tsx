@@ -8,7 +8,12 @@ export default function Footer({ onReplay }: { onReplay: () => void }) {
           <div className="footer-callout">
             <span className="section-kicker">UNE CONNEXION, PLUSIEURS POSSIBILITÉS.</span>
             <h2>Votre prochain<br /><span>chapitre commence ici.</span></h2>
-            <a href="/contact">Trouver votre connexion <Arrow diagonal /></a>
+            <p>Parlez-nous de votre projet et trouvez la solution adaptée à votre activité.</p>
+            <div className="footer-actions">
+              <a className="footer-primary-cta" href="/contact">Demander un devis <Arrow diagonal /></a>
+              <a href="/contact">Devenir partenaire <Arrow /></a>
+              <a href="tel:+33123456789">Nous appeler <Arrow /></a>
+            </div>
           </div>
           <div className="footer-links">
             <div>
