@@ -98,7 +98,9 @@ export default function App() {
 	const audio = useRef<AudioContext | null>(null);
 	const cinematic = useRef<HTMLDivElement>(null);
 	const dialog = useRef<HTMLDialogElement>(null);
-	const hasScrolled = useRef(false);
+	const swipeStart = useRef<{ x: number; y: number } | null>(null);
+	const pointerStartX = useRef<number | null>(null);
+	const horizontalWheelLock = useRef(0);
 	const chapter = Math.min(
 		chapters.length - 1,
 		Math.floor(progress * chapters.length),
@@ -124,7 +126,6 @@ export default function App() {
 	useEffect(() => {
 		let frame = 0;
 		const update = () => {
-			if (window.scrollY > 0) hasScrolled.current = true;
 			cancelAnimationFrame(frame);
 			frame = requestAnimationFrame(() =>
 				setProgress(
@@ -152,21 +153,6 @@ export default function App() {
 			window.removeEventListener("resize", update);
 			audio.current?.close();
 		};
-	}, []);
-
-	useEffect(() => {
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-		const interval = window.setInterval(() => {
-			if (hasScrolled.current || window.scrollY > 0) return;
-			setProgress((current) => {
-				const currentChapter = Math.floor(current * chapters.length);
-				const nextChapter = (currentChapter + 1) % chapters.length;
-				return nextChapter / chapters.length;
-			});
-		}, 6000);
-
-		return () => window.clearInterval(interval);
 	}, []);
 
 	useEffect(() => {
@@ -207,6 +193,82 @@ export default function App() {
 					1,
 			  )
 			: 1;
+
+	useEffect(() => {
+		const previousScrollRestoration = window.history.scrollRestoration;
+		window.history.scrollRestoration = "manual";
+		return () => {
+			window.history.scrollRestoration = previousScrollRestoration;
+		};
+	}, []);
+
+	useEffect(() => {
+		const stage = cinematic.current?.querySelector(".stage");
+		if (!stage) return;
+
+		const handleTouchStart = (event: Event) => {
+			const touchEvent = event as TouchEvent;
+			const touch = touchEvent.changedTouches[0];
+			swipeStart.current = touch
+				? { x: touch.clientX, y: touch.clientY }
+				: null;
+		};
+		const handleTouchEnd = (event: Event) => {
+			const touchEvent = event as TouchEvent;
+			const touch = touchEvent.changedTouches[0];
+			if (!swipeStart.current || !touch) return;
+			const distanceX = swipeStart.current.x - touch.clientX;
+			const distanceY = swipeStart.current.y - touch.clientY;
+			swipeStart.current = null;
+			if (Math.abs(distanceX) < 55 || Math.abs(distanceX) <= Math.abs(distanceY)) return;
+			navigateTo(Math.max(0, Math.min(chapters.length - 1, chapter + (distanceX > 0 ? 1 : -1))));
+		};
+
+		const navigateTo = (index: number) => {
+			const distance =
+				(cinematic.current?.offsetHeight ?? window.innerHeight) -
+				window.innerHeight;
+			window.scrollTo({
+				top: index === 0 ? 0 : distance * ((index + 0.1) / chapters.length),
+				behavior: reduced() ? "instant" : "smooth",
+			});
+		};
+		const handlePointerDown = (event: Event) => {
+			const pointerEvent = event as PointerEvent;
+			if (pointerEvent.pointerType !== "mouse" && pointerEvent.pointerType !== "pen") return;
+			if ((pointerEvent.target as HTMLElement).closest("button, a")) return;
+			pointerStartX.current = pointerEvent.clientX;
+		};
+		const handlePointerUp = (event: Event) => {
+			const pointerEvent = event as PointerEvent;
+			if (pointerStartX.current === null) return;
+			const distance = pointerStartX.current - pointerEvent.clientX;
+			pointerStartX.current = null;
+			if (Math.abs(distance) < 55) return;
+			navigateTo(Math.max(0, Math.min(chapters.length - 1, chapter + (distance > 0 ? 1 : -1))));
+		};
+		const handleWheel = (event: Event) => {
+			const wheelEvent = event as WheelEvent;
+			if (Math.abs(wheelEvent.deltaX) < 35 || Math.abs(wheelEvent.deltaX) <= Math.abs(wheelEvent.deltaY)) return;
+			const now = Date.now();
+			if (now - horizontalWheelLock.current < 700) return;
+			horizontalWheelLock.current = now;
+			navigateTo(Math.max(0, Math.min(chapters.length - 1, chapter + (wheelEvent.deltaX > 0 ? 1 : -1))));
+		};
+
+		stage.addEventListener("touchstart", handleTouchStart, { passive: true });
+		stage.addEventListener("touchend", handleTouchEnd, { passive: true });
+		stage.addEventListener("pointerdown", handlePointerDown);
+		stage.addEventListener("pointerup", handlePointerUp);
+		stage.addEventListener("wheel", handleWheel, { passive: true });
+		return () => {
+			stage.removeEventListener("touchstart", handleTouchStart);
+			stage.removeEventListener("touchend", handleTouchEnd);
+			stage.removeEventListener("pointerdown", handlePointerDown);
+			stage.removeEventListener("pointerup", handlePointerUp);
+			stage.removeEventListener("wheel", handleWheel);
+		};
+	}, [chapter]);
 
 	return (
 		<main className="experience">
@@ -303,7 +365,8 @@ export default function App() {
 					<footer className="story-footer">
 						<button className="story-scroll" onClick={() => (lastChapter ? explore() : goTo(chapter + 1))}>
 							<span className="scroll-icon"><i /></span>
-							{lastChapter ? "VOTRE HISTOIRE COMMENCE ICI" : "DÉFILER POUR CONTINUER"}
+							<span className="scroll-label-desktop">{lastChapter ? "VOTRE HISTOIRE COMMENCE ICI" : "GLISSER OU DÉFILER"}</span>
+							<span className="scroll-label-mobile">{lastChapter ? "DÉCOUVRIR LA CONNEXITÉ" : "GLISSER GAUCHE OU DROITE"}</span>
 						</button>
 						<nav className="story-timeline" aria-label="Chapitres de l’histoire">
 							{chapters.map((item, index) => (

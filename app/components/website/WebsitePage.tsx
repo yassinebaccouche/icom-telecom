@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import Nav from "./Nav";
 import Intro from "./Intro";
+import ConsumerOffers from "./ConsumerOffers";
 import Services from "./Services";
 import Network from "./Network";
 import Business from "./Business";
@@ -58,7 +59,7 @@ export default function WebsitePage({ onReplay }: { onReplay: () => void }) {
 
   return (
     <div className={`telecom-site${businessLight ? " is-light" : ""}`} id="connectivity" style={{ "--light-radius": `${businessReveal * 150}%` } as CSSProperties}>
-      <Nav /><Intro /><Services /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={choose} /><FinderSupport /><Footer onReplay={onReplay} />
+      <Nav /><Intro /><ConsumerOffers /><Services /><Network /><Business sectionRef={businessSection} light={businessLight} reveal={businessReveal} choose={choose} /><FinderSupport /><Footer onReplay={onReplay} />
       <ChatBot />
     </div>
   );

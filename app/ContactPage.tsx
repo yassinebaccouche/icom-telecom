@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent, type MouseEvent } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { trackEvent } from "./analytics"
 import "./contact.css"
 
@@ -60,7 +61,8 @@ export default function ContactPage() {
     <main className="contact-page">
       <header className="contact-header">
         <Link className="contact-brand" href="/">
-          <span>I</span>Icom Telecom<sup>®</sup>
+          <Image src="/images/icom-logo.jpg" alt="" width={34} height={34} priority />
+          Icom Telecom<sup>®</sup>
         </Link>
         <nav aria-label="Navigation contact">
           <Link href="/#services">Solutions</Link>

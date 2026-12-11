@@ -165,7 +165,7 @@ function buildReply(text: string, previousIntent: Intent): Reply {
       intent,
       suggestions: ["Demander un rappel", "Une question sur une offre", "Suivi de commande"],
       actions: [
-        { label: "Demander un rappel", href: "/contact" },
+        { label: "Demander un rappel", href: "/callback" },
         { label: "Appeler le +33 1 23 45 67 89", href: "tel:+33123456789" },
       ],
     },

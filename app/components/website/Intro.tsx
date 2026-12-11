@@ -24,7 +24,7 @@ export default function Intro() {
         <div><strong>5G+</strong><span>Mobilité performante</span></div>
         <div><strong>Fibre</strong><span>Très haut débit</span></div>
         <div><strong>24/7</strong><span>Accompagnement</span></div>
-        <div><strong>1</strong><span>Guichet unique</span></div>
+        <div><strong>Sécurité</strong><span>Solutions cloud</span></div>
       </div>
     </section>
   );

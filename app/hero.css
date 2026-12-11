@@ -1,7 +1,8 @@
 .cinematic {
   position: relative;
-  height: 1100vh;
-  height: 1100svh;
+  height: 600vh;
+  height: 600svh;
+  overflow-anchor: none;
 }
 
 .stage {
@@ -10,11 +11,19 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  touch-action: pan-y;
   background: #03060d;
   z-index: 1;
 }
 
 @media (max-width: 700px) {
+  .cinematic {
+    height: 600svh;
+  }
+  .stage {
+    height: 100dvh;
+    touch-action: pan-y;
+  }
   .stage {
     contain: paint;
     backface-visibility: hidden;
@@ -114,13 +123,16 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  font: 7px var(--mono);
+  font: 9px var(--mono);
+  line-height: 1.35;
   letter-spacing: 1.6px;
   color: #c0d1dd;
   margin-bottom: 29px;
 }
 .story-eyebrow > span {
   color: #d52027;
+  font-size: 12px;
+  font-weight: 800;
 }
 .story-eyebrow > i {
   width: 24px;
@@ -207,10 +219,13 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font: 6px var(--mono);
+  font: 9px var(--mono);
   letter-spacing: 1.1px;
   color: #bdcbd6;
   white-space: nowrap;
+}
+.scroll-label-mobile {
+  display: none;
 }
 .story-timeline {
   display: flex;
@@ -239,7 +254,7 @@
 .story-step-title {
   display: block;
   white-space: nowrap;
-  font-size: 7px;
+  font-size: 10px;
   color: #80919f;
   transition: color 0.3s;
 }
@@ -305,7 +320,7 @@
     gap: 10px;
   }
   .story-step-title {
-    font-size: 6px;
+    font-size: 8px;
   }
   .story-footer {
     gap: 20px;
@@ -356,8 +371,8 @@
   }
   .story-shade {
     background:
-      linear-gradient(0deg, #030912 0%, #030912c7 28%, #03091255 58%, #03091233),
-      linear-gradient(90deg, #03091255 0%, transparent 75%);
+      linear-gradient(0deg, #030912 0%, #030912ee 36%, #03091288 66%, #03091266),
+      linear-gradient(90deg, #03091266 0%, transparent 75%);
   }
   .story-copy {
     top: auto;
@@ -367,24 +382,33 @@
   }
   .story-copy h1 {
     max-width: 11ch;
-    font-size: clamp(38px, 9.4vw, 63px);
+    font-size: clamp(40px, 10.2vw, 63px);
     line-height: 1.06;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.72);
   }
   .story-eyebrow {
     max-width: 38ch;
-    font-size: 5px;
-    letter-spacing: 1px;
+    font-size: 10px;
+    letter-spacing: 1.35px;
+    line-height: 1.35;
     margin-bottom: 20px;
-    gap: 9px;
+    gap: 10px;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+  }
+  .story-eyebrow > span {
+    font-size: 14px;
+    font-weight: 800;
   }
   .story-eyebrow > i {
     width: 16px;
   }
   .story-copy > p {
     max-width: 38ch;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.8;
     margin-top: 20px;
+    color: #ffffff;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.95);
   }
   .story-copy > p br {
     display: none;
@@ -409,9 +433,17 @@
     padding-bottom: 16px;
   }
   .story-scroll {
-    font-size: 5px;
-    gap: 8px;
-    letter-spacing: 0.8px;
+    min-height: 44px;
+    max-width: 180px;
+    font-size: 11px;
+    gap: 10px;
+    letter-spacing: 1px;
+  }
+  .scroll-label-desktop {
+    display: none;
+  }
+  .scroll-label-mobile {
+    display: inline;
   }
   .story-scroll .scroll-icon {
     width: 10px;
@@ -447,7 +479,7 @@
   }
   .story-copy h1 {
     max-width: 10.5ch;
-    font-size: clamp(34px, 10.2vw, 44px);
+    font-size: clamp(38px, 10.8vw, 44px);
   }
   .story-eyebrow {
     margin-bottom: 18px;
@@ -467,13 +499,13 @@
     bottom: 16%;
   }
   .story-copy h1 {
-    font-size: 30px;
+    font-size: 34px;
   }
   .story-eyebrow {
     margin-bottom: 14px;
   }
   .story-copy > p {
-    font-size: 9.5px;
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
