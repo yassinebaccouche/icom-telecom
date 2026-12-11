@@ -2882,3 +2882,25 @@
     min-height: 220px;
   }
 }
+
+/* Dark carousel, gallery, and navigation controls keep light text and icons. */
+.offer-gallery > button,
+.secure-gallery > button,
+[aria-label="Produit précédent"],
+[aria-label="Produit suivant"],
+.box-multi-menu,
+.box-multi-menu *,
+.mobile-page-heading > article,
+.mobile-page-heading > article * {
+  color: #ffffff !important;
+}
+
+.offer-gallery > button,
+.secure-gallery > button,
+[aria-label="Produit précédent"],
+[aria-label="Produit suivant"] {
+  background: #111820 !important;
+  border-color: #111820 !important;
+  fill: #ffffff;
+  stroke: #ffffff;
+}

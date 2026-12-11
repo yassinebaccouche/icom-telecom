@@ -136,6 +136,42 @@ body {
   background: #d52027;
 }
 
+/* Keep controls on dark carousels and galleries readable. */
+.swiper-button-next,
+.swiper-button-prev,
+.swiper-pagination-bullet,
+.carousel-control,
+.carousel-control *,
+.slider-control,
+.slider-control *,
+.gallery-control,
+.gallery-control *,
+[aria-label="Produit précédent"],
+[aria-label="Produit suivant"],
+[aria-label*="suivant" i],
+[aria-label*="précédent" i],
+[aria-label*="next" i],
+[aria-label*="previous" i] {
+  color: #ffffff !important;
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
+.swiper-button-next,
+.swiper-button-prev,
+.carousel-control,
+.slider-control,
+.gallery-control,
+[aria-label="Produit précédent"],
+[aria-label="Produit suivant"],
+[aria-label*="suivant" i],
+[aria-label*="précédent" i],
+[aria-label*="next" i],
+[aria-label*="previous" i] {
+  background: #111820 !important;
+  border-color: #111820 !important;
+}
+
 @media (max-width: 600px) {
   .cookie-gate {
     align-items: end;

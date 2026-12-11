@@ -40,7 +40,10 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [consumerMenuOpen, setConsumerMenuOpen] = useState<string | null>(null);
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setConsumerMenuOpen(null);
+  };
   const openContact = () => {
     setContactOpen(true);
     closeMenu();

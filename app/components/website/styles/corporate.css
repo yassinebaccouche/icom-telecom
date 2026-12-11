@@ -1184,6 +1184,63 @@ body .telecom-site .consumer-offer-copy a {
     display: none;
   }
 
+  body .telecom-site .mobile-drawer-categories {
+    display: grid;
+    width: 100%;
+    border-top: 1px solid #d8d5ce;
+  }
+
+  body .telecom-site .mobile-drawer-category {
+    border-bottom: 1px solid #d8d5ce;
+  }
+
+  body .telecom-site .mobile-drawer-category > button {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    border: 0;
+    background: #ffffff;
+    color: #111820 !important;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  body .telecom-site .mobile-drawer-category > button i {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #d8d5ce;
+    border-radius: 50%;
+    color: #d52027 !important;
+    font-size: 18px;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  body .telecom-site .mobile-drawer-submenu {
+    display: grid;
+    gap: 0;
+    padding: 0 0 10px 16px;
+  }
+
+  body .telecom-site .mobile-drawer-submenu a {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eceae5;
+    color: #65717d !important;
+    font-size: 12px;
+  }
+
+  body .telecom-site .consumer-category-bar,
+  body .telecom-site .consumer-mega-menu {
+    display: none;
+  }
+
 
   body .telecom-site .site-nav-menu {
     display: none;

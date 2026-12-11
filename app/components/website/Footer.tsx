@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Arrow } from "./ui";
 
 export default function Footer({ onReplay }: { onReplay: () => void }) {
@@ -32,7 +33,7 @@ export default function Footer({ onReplay }: { onReplay: () => void }) {
           </div>
         </div>
         <div className="footer-bottom">
-          <a className="site-brand" href="#connectivity"><span className="site-brand-mark">I</span>Icom Telecom<sup>®</sup></a>
+          <a className="site-brand" href="#connectivity"><Image className="site-brand-mark" src="/images/icom-logo.jpg" alt="" width={34} height={34} />Icom Telecom<sup>®</sup></a>
           <p>Plus qu’un réseau.<br />Un monde de possibilités.</p>
           <a href="#connectivity">Retour en haut ↑</a>
         </div>
