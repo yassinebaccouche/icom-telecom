@@ -1,12 +1,15 @@
 'use client'
 
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import { hasAnalyticsConsent, trackEvent } from "./analytics"
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+const GA_SCRIPT_ID = "google-analytics-script"
 
 export default function AnalyticsClient() {
   const [enabled, setEnabled] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     const updateConsent = () => setEnabled(hasAnalyticsConsent())
@@ -16,33 +19,45 @@ export default function AnalyticsClient() {
   }, [])
 
   useEffect(() => {
-    if (!enabled) return
-
     window.dataLayer = window.dataLayer ?? []
     window.gtag = (...args: unknown[]) => window.dataLayer?.push(args)
 
-    if (GA_ID && !document.querySelector(`script[data-ga-id="${GA_ID}"]`)) {
+    window.gtag("consent", "update", {
+      analytics_storage: enabled ? "granted" : "denied",
+    })
+
+    if (!enabled || !GA_ID) return
+
+    if (!document.querySelector(`script#${GA_SCRIPT_ID}`)) {
       const script = document.createElement("script")
       script.async = true
       script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
-      script.dataset.gaId = GA_ID
+      script.id = GA_SCRIPT_ID
       document.head.appendChild(script)
     }
 
-    if (GA_ID) {
-      window.gtag("js", new Date())
-      window.gtag("config", GA_ID, {
-        anonymize_ip: true,
-        allow_google_signals: false,
-        send_page_view: false,
-      })
-    }
+    window.gtag("js", new Date())
+    window.gtag("config", GA_ID, {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      send_page_view: false,
+    })
+
+    return () => undefined
+  }, [enabled])
+
+  useEffect(() => {
+    if (!enabled || !GA_ID) return
 
     trackEvent("page_view", {
       page_title: document.title,
       page_location: window.location.href,
-      page_path: window.location.pathname,
+      page_path: pathname,
     })
+  }, [enabled, pathname])
+
+  useEffect(() => {
+    if (!enabled) return
 
     const clickHandler = (event: MouseEvent) => {
       const target = (event.target as HTMLElement).closest<HTMLElement>("[data-analytics]")
