@@ -257,8 +257,8 @@ export default function ChatBot() {
         <section className="chat-panel" aria-label="Conversation avec l’assistant">
           <header className="chat-header">
             <div>
-              <span className="chat-status"><i /> ASSISTANT EN LIGNE</span>
-              <h2>Comment pouvons-nous vous aider ?</h2>
+              <span className="chat-status"><i /> SERVICE ICOM EN LIGNE</span>
+              <h2>Bonjour, comment puis-je vous aider ?</h2>
             </div>
             <button className="chat-close" type="button" onClick={toggleChat} aria-label="Fermer l’assistant">×</button>
           </header>

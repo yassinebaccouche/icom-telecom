@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Arrow } from "./ui";
 
-export default function Footer({ onReplay }: { onReplay: () => void }) {
+export default function Footer({ onReplay }: { onReplay?: () => void }) {
   return (
     <footer className="site-footer" data-analytics-section="footer">
       <div className="site-container">

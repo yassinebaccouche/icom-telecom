@@ -4,7 +4,12 @@ import Link from "next/link"
 import "../../contact.css"
 import "../../components/website/styles/navigation.css"
 import "../../components/website/styles/corporate.css"
+import "../../components/website/styles/content.css"
+import "../../components/website/styles/sections.css"
+import "../../components/website/styles/business-light.css"
 import Nav from "../../components/website/Nav"
+import ChatBot from "../../components/website/ChatBot"
+import Footer from "../../components/website/Footer"
 
 const wording: Record<string, { title: string; kicker: string; intro: string; price: string; image: string; features?: string[]; badge?: string }> = {
   "box-internet": { title: "Box Internet", kicker: "Internet à la maison", intro: "Comparez les offres Internet adaptées à vos usages.", price: "À partir de 29,99 €/mois", badge: "Sans engagement", image: "/images/sections/fibre.webp", features: ["Fibre ou 5G", "WiFi haute performance", "Télévision disponible", "Assistance Icom"] },
@@ -369,6 +374,8 @@ async function SectionContent({
         </>
       )}
       </main>
+      <Footer />
+      <ChatBot />
     </div>
   )
 }
